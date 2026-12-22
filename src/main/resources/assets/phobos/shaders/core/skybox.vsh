@@ -1,17 +1,24 @@
-#version 150
+#version 330
 
-#moj_import <fog.glsl>
+layout(std140) uniform PhobosParams {
+    mat4 ModelViewMat;
+    mat4 ProjMat;
+    vec2 resolution;
+    float time;
+};
 
 in vec3 Position;
+in vec2 UV0;
+in vec4 Color;
+in vec3 Normal;
 
-uniform mat4 ProjMat;
-uniform mat4 ModelViewMat;
-uniform int FogShape;
-
+out vec2 texCoord;
+out vec4 vertexColor;
 out float vertexDistance;
 
 void main() {
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
-
-    vertexDistance = fog_distance(Position, FogShape);
+    texCoord = UV0;
+    vertexColor = Color;
+    vertexDistance = length(Position);
 }

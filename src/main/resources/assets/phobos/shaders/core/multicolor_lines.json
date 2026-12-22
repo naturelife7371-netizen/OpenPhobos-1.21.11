@@ -1,6 +1,6 @@
 {
   "vertex": "rendertype_lines",
-  "fragment": "phoboslite:multicolor_lines",
+  "fragment": "phobos:multicolor_lines",
   "samplers": [
   ],
   "uniforms": [

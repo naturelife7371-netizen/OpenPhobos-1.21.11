@@ -10,14 +10,12 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.resource.ResourceFactory;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.RotationAxis;
 import net.minecraft.util.profiler.Profilers;
 import org.earthhack.mixin.EventSubscriber;
 import org.joml.Matrix4f;
 import org.phobos.api.MinecraftHolder;
-import org.phobos.core.render.shader.ShaderManager;
 import org.phobos.core.ClientHolder;
 import org.phobos.core.hud.FpsCounter;
 import org.phobos.core.render.Render3d;
@@ -64,11 +62,6 @@ public abstract class MixinGameRenderer implements MinecraftHolder, EventSubscri
          )
       );
       return event.getHitResult();
-   }
-
-   @Inject(method = "preloadPrograms", at = @At("RETURN"))
-   private void loadShaderPrograms(ResourceFactory factory, CallbackInfo ci) {
-      ShaderManager.INSTANCE.handleResourceFactory(factory);
    }
 
    @Inject(method = "getFov", at = @At("RETURN"), cancellable = true)

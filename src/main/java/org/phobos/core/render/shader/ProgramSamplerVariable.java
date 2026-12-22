@@ -18,10 +18,7 @@ public final class ProgramSamplerVariable extends SamplerVariable {
 
    @Override
    public void set(Object object) {
-      ShaderInfo[] shaderInfos = this.shaderInfoArray;
-      if (shaderInfos.length > 0 && this.object != object) {
-         this.object = object;
-      }
+      this.object = object;
    }
 
    public ProgramSamplerVariable(String text) {

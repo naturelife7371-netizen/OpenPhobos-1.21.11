@@ -9,12 +9,19 @@ import net.minecraft.client.render.VertexFormats;
 import net.minecraft.client.util.Window;
 import net.minecraft.util.Identifier;
 import org.lwjgl.opengl.GL30;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.WindowCallback;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform1;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform2;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderRegistry;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform4;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.MinecraftHolder;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderProgramHandle;
 
 public class LoadingShader implements MinecraftHolder {
@@ -48,6 +55,7 @@ public class LoadingShader implements MinecraftHolder {
       }
 
       this.floatUniform2.handleFloat(framebuffer.textureWidth, framebuffer.textureHeight);
+      BufferUtils.setActiveShader(shaderProgramHandle);
    }
 
    public void handleColor(Color color) {

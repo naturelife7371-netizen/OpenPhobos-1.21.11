@@ -173,7 +173,7 @@ public abstract class ExplosionDamageCalculator {
       }
 
       public WorldBorder getWorldBorder() {
-         return this.simulatedWorld.getWorldBorder();
+         return this.simulatedWorld != null ? this.simulatedWorld.getWorldBorder() : super.getWorldBorder();
       }
 
       public <T extends Entity> List<T> getEntitiesByClass(Class<T> entityClass, Box box, Predicate<? super T> predicate) {

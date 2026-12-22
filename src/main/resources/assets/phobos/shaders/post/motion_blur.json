@@ -5,7 +5,7 @@
   ],
   "passes": [
     {
-      "name": "phoboslite:motion_blur",
+      "name": "phobos:motion_blur",
       "intarget": "minecraft:main",
       "outtarget": "swap",
       "auxtargets": [

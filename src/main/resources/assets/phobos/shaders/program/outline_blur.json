@@ -5,7 +5,7 @@
     "dstrgb": "1-srcalpha"
   },
   "vertex": "sobel",
-  "fragment": "phoboslite:outline_blur",
+  "fragment": "phobos:outline_blur",
   "attributes": [
     "Position"
   ],

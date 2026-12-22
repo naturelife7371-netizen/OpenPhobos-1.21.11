@@ -4,12 +4,19 @@ import com.mojang.blaze3d.opengl.GlStateManager;
 import java.awt.Color;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.util.Identifier;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform1;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform2;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.KeyValue;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderRegistry;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform4;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.MinecraftHolder;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderProgramHandle;
 import org.phobos.core.render.ColorUtils;
 
@@ -40,7 +47,7 @@ public class PositionColorPlasmaShader implements MinecraftHolder {
    }
 
    public void run3() {
-      if (shaderProgramHandle.getShaderProgram() != null) { GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef()); }
+      BufferUtils.setActiveShader(shaderProgramHandle);
    }
 }
 

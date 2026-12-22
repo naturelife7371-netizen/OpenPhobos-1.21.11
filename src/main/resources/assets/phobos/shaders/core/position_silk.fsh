@@ -1,10 +1,18 @@
-#version 150
+#version 330
+layout(std140) uniform PhobosParams {
+    mat4 ModelViewMat;
+    mat4 ProjMat;
+    vec4 ColorModulator;
+    float FogStart;
+    float FogEnd;
+    vec4 FogColor;
+    int FogShape;
+    vec2 resolution;
+    float time;
+};
 
 #define rot(x) mat2(cos(x), -sin(x), sin(x), cos(x))
 
-uniform vec4 ColorModulator;
-uniform float time;
-uniform vec2 resolution;
 
 in float vertexDistance;
 

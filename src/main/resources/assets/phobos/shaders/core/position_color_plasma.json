@@ -1,6 +1,6 @@
 {
   "vertex": "position_color",
-  "fragment": "phoboslite:position_color_plasma",
+  "fragment": "phobos:position_color_plasma",
   "attributes": [],
   "samplers": [
   ],

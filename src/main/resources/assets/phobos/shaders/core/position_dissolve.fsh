@@ -1,20 +1,24 @@
-#version 150
+#version 330
+layout(std140) uniform PhobosParams {
+    mat4 ModelViewMat;
+    mat4 ProjMat;
+    vec4 ColorModulator;
+    float FogStart;
+    float FogEnd;
+    vec4 FogColor;
+    int FogShape;
+    vec2 resolution;
+    float time;
+    vec3 lead;
+    vec3 trail;
+    int mode;
+};
 
 //#moj_import <fog.glsl>
 
 #define MOD3 vec3(0.1031, 0.11369, 0.13787)
 
-uniform mat4 ModelViewMat;
-uniform vec4 ColorModulator;
-uniform float FogStart;
-uniform float FogEnd;
-uniform vec4 FogColor;
 
-uniform vec2 resolution;
-uniform float time;
-uniform vec3 lead;
-uniform vec3 trail;
-uniform int mode;
 
 in float vertexDistance;
 

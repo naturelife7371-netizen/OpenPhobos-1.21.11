@@ -1,11 +1,18 @@
-#version 150
+#version 330
+layout(std140) uniform PhobosParams {
+    mat4 ModelViewMat;
+    mat4 ProjMat;
+    float LineWidth;
+    vec2 ScreenSize;
+    float FogStart;
+    float FogEnd;
+    vec4 FogColor;
+    int FogShape;
+    vec4 color1;
+    vec4 color2;
+    float time;
+};
 
-uniform float FogStart;
-uniform float FogEnd;
-uniform vec4 FogColor;
-uniform vec4 color1;
-uniform vec4 color2;
-uniform float time;
 
 in float vertexDistance;
 in vec4 vertexColor;

@@ -4,7 +4,7 @@
   ],
   "passes": [
     {
-      "name": "phoboslite:outline",
+      "name": "phobos:outline",
       "intarget": "inp",
       "outtarget": "out",
       "uniforms": [ ]

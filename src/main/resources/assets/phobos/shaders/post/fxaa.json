@@ -4,7 +4,7 @@
   ],
   "passes": [
     {
-      "name": "phoboslite:fxaa",
+      "name": "phobos:fxaa",
       "intarget": "minecraft:main",
       "outtarget": "swap"
     },

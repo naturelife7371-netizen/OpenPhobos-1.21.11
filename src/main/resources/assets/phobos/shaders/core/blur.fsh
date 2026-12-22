@@ -1,14 +1,18 @@
-#version 150
+#version 330
+layout(std140) uniform PhobosParams {
+    mat4 ModelViewMat;
+    mat4 ProjMat;
+    vec2 InputResolution;
+    float Quality;
+    float Brightness;
+    vec4 color1;
+    vec2 uSize;
+    vec2 uLocation;
+    float radius;
+};
 
 uniform sampler2D InputSampler;
-uniform vec2 InputResolution;
-uniform vec2 uSize;
-uniform vec2 uLocation;
 
-uniform float radius;
-uniform float Brightness;
-uniform float Quality;
-uniform vec4 color1;
 in vec2 texCoord;
 
 out vec4 fragColor;

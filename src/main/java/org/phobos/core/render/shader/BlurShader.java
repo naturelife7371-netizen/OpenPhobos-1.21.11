@@ -8,13 +8,21 @@ import net.minecraft.client.gl.SimpleFramebuffer;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.util.Identifier;
 import org.lwjgl.opengl.GL30;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.WindowCallback;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform1;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform2;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderRegistry;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.TextureUniform;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform4;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.MinecraftHolder;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderProgramHandle;
 
 public class BlurShader implements MinecraftHolder {
@@ -42,6 +50,7 @@ public class BlurShader implements MinecraftHolder {
 
       this.floatUniform22.handleFloat(framebuffer.textureWidth, framebuffer.textureHeight);
       this.textureUniform.handleFramebuffer(this.framebuffer);
+      BufferUtils.setActiveShader(shaderProgramHandle);
    }
 
    public void handleFloat(float f, float f2, float f3, float f4, float f5, Color color, float f6, float f7) {
@@ -57,6 +66,7 @@ public class BlurShader implements MinecraftHolder {
       this.floatUniform13.handleFloat5(f6);
       this.floatUniform4.handleFloat3(color.getRed() / 255.0F, color.getGreen() / 255.0F, color.getBlue() / 255.0F, 1.0F);
       this.textureUniform.handleFramebuffer(this.framebuffer);
+      BufferUtils.setActiveShader(shaderProgramHandle);
    }
 
    public void run() {

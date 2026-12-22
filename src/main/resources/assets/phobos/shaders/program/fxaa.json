@@ -5,7 +5,7 @@
     "dstrgb": "1-srcalpha"
   },
   "vertex": "sobel",
-  "fragment": "phoboslite:fxaa",
+  "fragment": "phobos:fxaa",
   "attributes": [ "Position" ],
   "samplers": [
     { "name": "DiffuseSampler" }

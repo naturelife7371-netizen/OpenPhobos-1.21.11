@@ -8,12 +8,19 @@ import net.minecraft.client.gl.SimpleFramebuffer;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.util.Identifier;
 import org.lwjgl.opengl.GL30;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.WindowCallback;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform1;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform2;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderRegistry;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform4;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.MinecraftHolder;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderProgramHandle;
 
 public class FractThemeShader implements MinecraftHolder {
@@ -52,6 +59,7 @@ public class FractThemeShader implements MinecraftHolder {
       }
 
       this.floatUniform2.handleFloat(framebuffer.textureWidth, framebuffer.textureHeight);
+      BufferUtils.setActiveShader(shaderProgramHandle);
    }
 
    public FractThemeShader() {

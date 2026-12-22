@@ -3,10 +3,15 @@ package org.phobos.core.render.shader;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.util.Identifier;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform1;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform2;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderRegistry;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.MinecraftHolder;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderProgramHandle;
 
 public class SkyboxShader implements MinecraftHolder {
@@ -26,6 +31,7 @@ public class SkyboxShader implements MinecraftHolder {
    }
 
    public void run3() {
+      BufferUtils.setActiveShader(shaderProgramHandle);
    }
 
    public SkyboxShader() {

@@ -14,7 +14,7 @@
       "uniforms": []
     },
     {
-      "name": "phoboslite:texture_page",
+      "name": "phobos:texture_page",
       "intarget": "bufIn",
       "outtarget": "page",
       "uniforms": [],
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "phoboslite:texture",
+      "name": "phobos:texture",
       "intarget": "bufIn",
       "outtarget": "swap",
       "auxtargets": [
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "name": "phoboslite:blur_mask",
+      "name": "phobos:blur_mask",
       "intarget": "swap",
       "outtarget": "bufIn",
       "uniforms": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "phoboslite:blur_mask",
+      "name": "phobos:blur_mask",
       "intarget": "bufIn",
       "outtarget": "swap",
       "uniforms": [
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "phoboslite:texture_line",
+      "name": "phobos:texture_line",
       "intarget": "swap",
       "outtarget": "bufOut",
       "auxtargets": [

@@ -5,7 +5,7 @@
     "dstrgb": "1-srcalpha"
   },
   "vertex": "sobel",
-  "fragment": "phoboslite:circle",
+  "fragment": "phobos:circle",
   "attributes": [
     "Position"
   ],

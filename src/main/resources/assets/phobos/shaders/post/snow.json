@@ -4,7 +4,7 @@
   ],
   "passes": [
     {
-      "name": "phoboslite:snow",
+      "name": "phobos:snow",
       "intarget": "minecraft:main",
       "outtarget": "swap",
       "uniforms": []

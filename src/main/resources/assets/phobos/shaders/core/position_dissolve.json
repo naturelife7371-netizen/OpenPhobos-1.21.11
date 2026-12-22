@@ -1,6 +1,6 @@
 {
   "vertex": "position",
-  "fragment": "phoboslite:position_dissolve",
+  "fragment": "phobos:position_dissolve",
   "samplers": [ ],
   "uniforms": [
     { "name": "ModelViewMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },

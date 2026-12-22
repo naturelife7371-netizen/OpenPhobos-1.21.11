@@ -6,7 +6,7 @@
   ],
   "passes": [
     {
-      "name": "phoboslite:glow",
+      "name": "phobos:glow",
       "intarget": "bufIn",
       "outtarget": "swap",
       "uniforms": []

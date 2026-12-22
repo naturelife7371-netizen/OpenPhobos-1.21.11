@@ -33,11 +33,7 @@ public abstract class SamplerVariable extends ShaderVariable implements TextureU
    }
 
    public void run() {
-      Object object = this.object;
-      if (object != null) {
-         this.object = null;
-         this.set(object);
-      }
+      // The sampled texture is kept on this variable and bound by the render pass that draws it.
    }
 
    public int computeShaderInfo(ShaderInfo shaderInfo) {

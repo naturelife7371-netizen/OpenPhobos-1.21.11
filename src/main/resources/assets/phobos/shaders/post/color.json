@@ -13,13 +13,13 @@
       "uniforms": []
     },
     {
-      "name": "phoboslite:color",
+      "name": "phobos:color",
       "intarget": "bufIn",
       "outtarget": "swap",
       "uniforms": []
     },
     {
-      "name": "phoboslite:blur_mask",
+      "name": "phobos:blur_mask",
       "intarget": "swap",
       "outtarget": "bufIn",
       "uniforms": [
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "name": "phoboslite:blur_mask",
+      "name": "phobos:blur_mask",
       "intarget": "bufIn",
       "outtarget": "swap",
       "uniforms": [
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "name": "phoboslite:s_line",
+      "name": "phobos:s_line",
       "intarget": "swap",
       "outtarget": "bufOut",
       "auxtargets": [

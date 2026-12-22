@@ -5,7 +5,7 @@
     "dstrgb": "1-srcalpha"
   },
   "vertex": "sobel",
-  "fragment": "phoboslite:texture_line",
+  "fragment": "phobos:texture_line",
   "attributes": [
     "Position"
   ],

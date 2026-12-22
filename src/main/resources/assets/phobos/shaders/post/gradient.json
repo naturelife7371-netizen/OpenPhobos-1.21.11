@@ -14,13 +14,13 @@
       "uniforms": []
     },
     {
-      "name": "phoboslite:gradient_page",
+      "name": "phobos:gradient_page",
       "intarget": "bufIn",
       "outtarget": "page",
       "uniforms": []
     },
     {
-      "name": "phoboslite:gradient",
+      "name": "phobos:gradient",
       "intarget": "bufIn",
       "outtarget": "swap",
       "auxtargets":[
@@ -32,7 +32,7 @@
       "uniforms": []
     },
     {
-      "name": "phoboslite:blur_mask",
+      "name": "phobos:blur_mask",
       "intarget": "swap",
       "outtarget": "bufIn",
       "uniforms": [
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "name": "phoboslite:blur_mask",
+      "name": "phobos:blur_mask",
       "intarget": "bufIn",
       "outtarget": "swap",
       "uniforms": [
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "phoboslite:gradient_line",
+      "name": "phobos:gradient_line",
       "intarget": "swap",
       "outtarget": "bufOut",
       "auxtargets": [

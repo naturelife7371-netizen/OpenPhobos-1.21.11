@@ -4,11 +4,17 @@ import com.mojang.blaze3d.opengl.GlStateManager;
 import java.awt.Color;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.util.Identifier;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform1;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform2;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderRegistry;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.FloatUniform4;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.MinecraftHolder;
+import org.phobos.core.util.BufferUtils;
 import org.phobos.api.ShaderProgramHandle;
 
 public class GradientRoundedRectShader implements MinecraftHolder {
@@ -30,7 +36,7 @@ public class GradientRoundedRectShader implements MinecraftHolder {
    }
 
    public void run3() {
-      if (shaderProgramHandle.getShaderProgram() != null) { GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef()); }
+      BufferUtils.setActiveShader(shaderProgramHandle);
    }
 
    public void handleFloat(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, Color color, Color color2, Color color3, Color color4) {

@@ -1,7 +1,13 @@
 #version 330
+layout(std140) uniform PhobosParams {
+    mat4 ModelViewMat;
+    mat4 ProjMat;
+    float LineWidth;
+    vec2 ScreenSize;
+    vec2 resolution;
+    float time;
+};
 
-uniform float time;
-uniform vec2 resolution;
 
 in float vertexDistance;
 in vec4 vertexColor;

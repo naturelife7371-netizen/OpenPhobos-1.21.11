@@ -5,7 +5,7 @@
     "dstrgb": "1-srcalpha"
   },
   "vertex": "sobel",
-  "fragment": "phoboslite:motion_blur",
+  "fragment": "phobos:motion_blur",
   "attributes": [ "Position" ],
   "samplers": [
     { "name": "DiffuseSampler" },

@@ -1,11 +1,15 @@
-#version 150
+#version 330
+layout(std140) uniform PhobosParams {
+    mat4 ModelViewMat;
+    mat4 ProjMat;
+    vec4 color;
+    vec2 uSize;
+    vec2 uLocation;
+    float radius;
+};
 
-uniform vec4 color;
 
-uniform vec2 uSize;
-uniform vec2 uLocation;
 
-uniform float radius;
 
 //uniform float blend;
 //uniform float alpha;
@@ -32,7 +36,7 @@ void main() {
     } else {
         float distance1 = roundedBoxSDF(centeredCoord, (uSize / 2.0) + 0.5 - 1.0f);
         float blendAmount = smoothstep(0., 2., abs(distance1) - 1.0f);
-        vec4 insideColorVec = (distance1 < 0.) ? color : vec4(insideColor, 0.0);
-        fragColor = mix(vec4(color, 1.), insideColorVec, blendAmount);
+        vec4 insideColorVec = (distance1 < 0.) ? color : vec4(color.rgb, 0.0);
+        fragColor = mix(vec4(color.rgb, 1.0), insideColorVec, blendAmount);
     }
 }

@@ -1,7 +1,11 @@
-#version 150
+#version 330
+layout(std140) uniform PhobosParams {
+    mat4 ModelViewMat;
+    mat4 ProjMat;
+    vec2 resolution;
+    float time;
+};
 
-uniform float time;
-uniform vec2 resolution;
 
 in vec2 texCoord;
 

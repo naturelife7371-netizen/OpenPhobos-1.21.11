@@ -1,25 +1,31 @@
 package org.phobos.core.render.shader;
 
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.logging.LogUtils;
+import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.minecraft.client.MinecraftClient;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.client.util.Window;
 import net.minecraft.resource.ResourceFactory;
 import net.minecraft.util.Identifier;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import org.phobos.api.PostEffectShader;
+import org.phobos.api.ShaderProgramHandle;
+import org.phobos.api.ShaderRegistry;
 import org.phobos.api.WindowCallback;
 import org.phobos.api.WorldRendererCallback;
-import org.phobos.api.ShaderRegistry;
-import org.phobos.api.ShaderProgramHandle;
-import org.phobos.api.PostEffectShader;
 
 public final class ShaderManager implements ShaderRegistry {
    public static final ShaderManager INSTANCE = new ShaderManager();
    public final Set<ManagedShader<?>> managedShaderSet = new ReferenceOpenHashSet();
+   private final Map<ManagedShader<?>, Integer> attempts = new Reference2IntOpenHashMap<>();
    private ResourceFactory resourceFactory;
-   private int retryCount;
+   private boolean retryFailureLogged;
 
    @Override
    public ShaderProgramHandle resolveShaderProgramHandle(Identifier identifier, VertexFormat vertexFormat, Consumer<ShaderProgramHandle> consumer) {
@@ -29,31 +35,47 @@ public final class ShaderManager implements ShaderRegistry {
    }
 
    public void handleInt(int i, int i2) {
-      if (!this.managedShaderSet.isEmpty()) {
-         for (ManagedShader<?> managedShader : this.managedShaderSet) {
-            if (managedShader.check()) {
-               managedShader.handleInt(i, i2);
-            } else if (this.resourceFactory != null && this.retryCount < 300) {
-               try {
-                  managedShader.handleResourceFactory(this.resourceFactory);
-               } catch (java.io.IOException ioException) {
+      if (this.managedShaderSet.isEmpty()) {
+         return;
+      }
+
+      if (this.resourceFactory == null) {
+         this.resourceFactory = MinecraftClient.getInstance().getResourceManager();
+      }
+
+      if (RenderSystem.tryGetDevice() == null) {
+         return;
+      }
+
+      for (ManagedShader<?> managedShader : this.managedShaderSet) {
+         if (managedShader.check()) {
+            managedShader.handleInt(i, i2);
+         } else if (this.attempts.getOrDefault(managedShader, 0) < 20) {
+            this.attempts.put(managedShader, this.attempts.getOrDefault(managedShader, 0) + 1);
+
+            try {
+               managedShader.handleResourceFactory(this.resourceFactory);
+            } catch (Exception exception) {
+               if (!this.retryFailureLogged) {
+                  this.retryFailureLogged = true;
+                  LogUtils.getLogger().warn("Could not load shader {}: {}", managedShader.getIdentifier(), exception.toString());
                }
             }
-         }
-
-         if (this.resourceFactory != null) {
-            this.retryCount++;
          }
       }
    }
 
    public ShaderManager() {
-net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
-         if (this.resourceFactory != null) {
+      ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
+         this.resourceFactory = client.getResourceManager();
+
+         try {
             this.handleResourceFactory(this.resourceFactory);
+         } catch (Exception exception) {
+            LogUtils.getLogger().warn("Could not load Phobos shaders on client start", exception);
          }
       });
-            WindowCallback.windowCallbackEvent
+      WindowCallback.windowCallbackEvent
          .register((WindowCallback)(minecraftClient, window) -> this.handleInt2(window.getFramebufferWidth(), window.getFramebufferHeight()));
       WorldRendererCallback.worldRendererCallbackEvent.register((WorldRendererCallback)worldRenderer -> {
          Window window = MinecraftClient.getInstance().getWindow();
@@ -62,9 +84,15 @@ net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_S
    }
 
    public void handleResourceFactory(ResourceFactory resourceFactory) {
+      this.resourceFactory = resourceFactory;
+
       for (ManagedShader<?> managedShader : this.managedShaderSet) {
          managedShader.handleResourceFactory2(resourceFactory);
       }
+   }
+
+   public ResourceFactory getResourceFactory() {
+      return this.resourceFactory;
    }
 
    public void handleInt2(int i, int i2) {
@@ -93,4 +121,3 @@ net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_S
       return managedPostEffect;
    }
 }
-
