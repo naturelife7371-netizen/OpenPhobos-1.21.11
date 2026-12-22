@@ -15,7 +15,7 @@ public class GradientRoundedRectShader implements MinecraftHolder {
    public FloatUniform4 floatUniform4;
    public FloatUniform1 floatUniform1;
    public FloatUniform2 floatUniform2;
-   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phoboslite", "hud"), VertexFormats.POSITION);
+   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phobos", "hud"), VertexFormats.POSITION);
    public FloatUniform1 floatUniform12;
    public FloatUniform4 floatUniform42;
    public FloatUniform4 floatUniform43;

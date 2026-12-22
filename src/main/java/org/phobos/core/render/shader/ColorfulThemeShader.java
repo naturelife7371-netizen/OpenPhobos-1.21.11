@@ -23,7 +23,7 @@ public class ColorfulThemeShader implements MinecraftHolder {
    public FloatUniform1 floatUniform12;
    public FloatUniform2 floatUniform2;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "theme_shader_colorful"), VertexFormats.POSITION);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "theme_shader_colorful"), VertexFormats.POSITION);
    public Framebuffer framebuffer;
 
    public void run3() {

@@ -18,7 +18,7 @@ import org.phobos.api.ShaderProgramHandle;
 
 public class MenuButtonShader implements MinecraftHolder {
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "menu_button"), VertexFormats.POSITION);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "menu_button"), VertexFormats.POSITION);
    public Framebuffer framebuffer;
    public FloatUniform4 floatUniform4;
    public FloatUniform2 floatUniform2;

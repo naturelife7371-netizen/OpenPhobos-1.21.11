@@ -35,10 +35,10 @@ public class ConfigEntryElement extends InteractiveElement {
    public final Color color;
    public boolean flag2;
    public final Color color2;
-   public static final ImageTexture imageTexture = ImageTexture.resolveImageTexture2("phoboslite", "textures/ui/unpinned.png", true);
+   public static final ImageTexture imageTexture = ImageTexture.resolveImageTexture2("phobos", "textures/ui/unpinned.png", true);
    public final FloatAnimator floatAnimator;
    public final ConfigMeta configMeta;
-   public static final ImageTexture imageTexture2 = ImageTexture.resolveImageTexture2("phoboslite", "textures/ui/pinned.png", true);
+   public static final ImageTexture imageTexture2 = ImageTexture.resolveImageTexture2("phobos", "textures/ui/pinned.png", true);
    public ConfigInfo configInfo;
    public final FloatAnimator floatAnimator2 = new FloatAnimator();
 

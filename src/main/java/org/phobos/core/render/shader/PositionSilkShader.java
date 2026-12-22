@@ -13,7 +13,7 @@ public class PositionSilkShader implements MinecraftHolder {
    public FloatUniform2 floatUniform2;
    public FloatUniform1 floatUniform1;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "position_silk"), VertexFormats.POSITION_COLOR);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "position_silk"), VertexFormats.POSITION_COLOR);
 
    public void run2() {
       this.floatUniform1.handleFloat5(ShaderEffectManager.floatValue);

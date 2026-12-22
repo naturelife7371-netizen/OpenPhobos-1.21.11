@@ -15,7 +15,7 @@ import org.phobos.core.render.ColorUtils;
 
 public class PositionDissolveShader implements MinecraftHolder {
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "position_dissolve"), VertexFormats.POSITION);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "position_dissolve"), VertexFormats.POSITION);
    public FloatUniform2 floatUniform2;
    public FloatUniform3 floatUniform3;
    public FloatUniform1 floatUniform1;

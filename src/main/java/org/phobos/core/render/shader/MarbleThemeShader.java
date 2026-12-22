@@ -21,7 +21,7 @@ public class MarbleThemeShader implements MinecraftHolder {
    public FloatUniform4 floatUniform4;
    public FloatUniform2 floatUniform2;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "theme_shader_marble"), VertexFormats.POSITION);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "theme_shader_marble"), VertexFormats.POSITION);
    public FloatUniform1 floatUniform1;
 
    public MarbleThemeShader() {

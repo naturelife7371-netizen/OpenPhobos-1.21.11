@@ -35,15 +35,15 @@ import org.phobos.core.gui.screen.ScriptScreen;
 
 public class MenuNavigation extends Feature implements JsonSerializable, Named {
    public final FloatAnimator floatAnimator;
-   public static final ImageTexture imageTexture = ImageTexture.resolveImageTexture2("phoboslite", "textures/ui/store.png", true);
+   public static final ImageTexture imageTexture = ImageTexture.resolveImageTexture2("phobos", "textures/ui/store.png", true);
    public static BaseScreen<?> baseScreen = null;
    public final FloatAnimator floatAnimator2;
    public final FloatAnimator floatAnimator3 = new FloatAnimator();
-   public static final ImageTexture imageTexture2 = ImageTexture.resolveImageTexture2("phoboslite", "textures/ui/configs.png", true);
-   public static final ImageTexture imageTexture3 = ImageTexture.resolveImageTexture2("phoboslite", "textures/ui/hud.png", true);
+   public static final ImageTexture imageTexture2 = ImageTexture.resolveImageTexture2("phobos", "textures/ui/configs.png", true);
+   public static final ImageTexture imageTexture3 = ImageTexture.resolveImageTexture2("phobos", "textures/ui/hud.png", true);
    public int intValue;
    public final FloatAnimator floatAnimator4;
-   public static final ImageTexture imageTexture4 = ImageTexture.resolveImageTexture2("phoboslite", "textures/ui/menu.png", true);
+   public static final ImageTexture imageTexture4 = ImageTexture.resolveImageTexture2("phobos", "textures/ui/menu.png", true);
    public final FloatAnimator floatAnimator5;
    public final FloatAnimator floatAnimator6;
 

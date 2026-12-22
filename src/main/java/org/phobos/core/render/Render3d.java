@@ -644,7 +644,7 @@ public final class Render3d implements MinecraftHolder {
    }
 
    public static Identifier getIdentifier() {
-      return Identifier.of("phoboslite", "temp/" + describeInt(32));
+      return Identifier.of("phobos", "temp/" + describeInt(32));
    }
 
    public static void handleBufferBuilder4(

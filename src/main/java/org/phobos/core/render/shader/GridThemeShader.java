@@ -18,7 +18,7 @@ import org.phobos.api.ShaderProgramHandle;
 public class GridThemeShader implements MinecraftHolder {
    public FloatUniform2 floatUniform2;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "theme_shader_grid"), VertexFormats.POSITION);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "theme_shader_grid"), VertexFormats.POSITION);
    public Framebuffer framebuffer;
    public FloatUniform4 floatUniform4;
    public FloatUniform1 floatUniform1;

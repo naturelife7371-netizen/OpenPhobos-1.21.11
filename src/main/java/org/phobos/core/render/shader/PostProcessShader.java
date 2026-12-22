@@ -16,7 +16,7 @@ import org.phobos.api.ShaderProgramHandle;
 
 public class PostProcessShader implements MinecraftHolder {
    public FloatUniform1 floatUniform1;
-   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phoboslite", "menu"), VertexFormats.POSITION);
+   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phobos", "menu"), VertexFormats.POSITION);
    public Framebuffer framebuffer;
    public FloatUniform2 floatUniform2;
 

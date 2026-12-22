@@ -19,7 +19,7 @@ import org.phobos.api.ShaderProgramHandle;
 public class FractThemeShader implements MinecraftHolder {
    public Framebuffer framebuffer;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "theme_shader_fract"), VertexFormats.POSITION);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "theme_shader_fract"), VertexFormats.POSITION);
    public FloatUniform4 floatUniform4;
    public FloatUniform1 floatUniform1;
    public FloatUniform2 floatUniform2;

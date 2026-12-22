@@ -18,8 +18,8 @@ public abstract class MixinClientChunkManager implements EventSubscriber {
       method = "unload",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/client/world/ClientChunkManager$ClientChunkMap;compareAndSet(ILnet/minecraft/world/chunk/WorldChunk;Lnet/minecraft/world/chunk/WorldChunk;)Lnet/minecraft/world/chunk/WorldChunk;",
-         shift = Shift.AFTER
+         target = "Lnet/minecraft/client/world/ClientChunkManager$ClientChunkMap;unloadChunk(ILnet/minecraft/world/chunk/WorldChunk;)V",
+         shift = Shift.BEFORE
       ),
       locals = LocalCapture.CAPTURE_FAILHARD
    )

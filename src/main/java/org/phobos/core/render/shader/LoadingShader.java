@@ -19,7 +19,7 @@ import org.phobos.api.ShaderProgramHandle;
 
 public class LoadingShader implements MinecraftHolder {
    public FloatUniform2 floatUniform2;
-   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phoboslite", "loading"), VertexFormats.POSITION);
+   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phobos", "loading"), VertexFormats.POSITION);
    public FloatUniform1 floatUniform1;
    public Framebuffer framebuffer;
    public FloatUniform4 floatUniform4;

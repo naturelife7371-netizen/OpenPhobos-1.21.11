@@ -17,7 +17,7 @@ public class PositionColorCircleShader implements MinecraftHolder {
    public FloatUniform4 floatUniform4;
    public FloatUniform4 floatUniform42;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "position_color_circle"), VertexFormats.POSITION_COLOR);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "position_color_circle"), VertexFormats.POSITION_COLOR);
    public FloatUniform1 floatUniform12;
 
    public void run() {

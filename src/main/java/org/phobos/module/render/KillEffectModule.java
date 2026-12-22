@@ -55,7 +55,7 @@ public class KillEffectModule extends Module {
    public Setting<Boolean> booleanValueSetting2;
    public Setting<Boolean> booleanValueSetting3;
    public Setting<Integer> integerSetting;
-   public static final Identifier identifier = Identifier.of("phoboslite", "textures/effect/circle.png");
+   public static final Identifier identifier = Identifier.of("phobos", "textures/effect/circle.png");
    public CopyOnWriteArrayList<PlayerModelCopy> playerModelCopyCopyOnWriteArrayList;
    public Setting<Boolean> booleanValueSetting4;
    public List<KillEffectModule.Beam> beamList;
@@ -70,7 +70,7 @@ public class KillEffectModule extends Module {
    public Setting<Integer> integerSetting3;
    public Setting<Boolean> booleanValueSetting7;
    public Map<Integer, Long> integerMap;
-   public static final Identifier identifier2 = Identifier.of("phoboslite", "textures/effect/arrow.png");
+   public static final Identifier identifier2 = Identifier.of("phobos", "textures/effect/arrow.png");
    public Setting<Boolean> booleanValueSetting8;
    public Setting<Boolean> booleanValueSetting9;
    public Setting<Color> colorSetting3;

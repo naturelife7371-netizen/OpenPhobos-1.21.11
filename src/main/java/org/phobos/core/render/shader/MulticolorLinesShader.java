@@ -19,7 +19,7 @@ public class MulticolorLinesShader implements ColoredUniformOwner, MinecraftHold
    public FloatUniform4 floatUniform4;
    public FloatUniform4 floatUniform42;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "multicolor_lines"), VertexFormats.POSITION_COLOR_NORMAL);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "multicolor_lines"), VertexFormats.POSITION_COLOR_NORMAL);
 
    @Override
    public void handleColor(Color color, Color color2) {

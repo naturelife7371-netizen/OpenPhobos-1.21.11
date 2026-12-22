@@ -15,7 +15,7 @@ import org.phobos.core.render.ColorUtils;
 public class LinesCircleShader implements MinecraftHolder {
    public FloatUniform4 floatUniform4;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "rendertype_lines_circle"), VertexFormats.POSITION_COLOR_NORMAL);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "rendertype_lines_circle"), VertexFormats.POSITION_COLOR_NORMAL);
    public FloatUniform1 floatUniform1;
    public FloatUniform1 floatUniform12;
    public FloatUniform4 floatUniform42;

@@ -19,7 +19,7 @@ public class PositionColorPlasmaShader implements MinecraftHolder {
    public FloatUniform4 floatUniform42;
    public FloatUniform2 floatUniform2;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "position_color_plasma"), VertexFormats.POSITION_COLOR);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "position_color_plasma"), VertexFormats.POSITION_COLOR);
 
    public void run() {
       this.floatUniform1 = shaderProgramHandle.resolveFloatUniform1("time");

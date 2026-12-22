@@ -20,7 +20,7 @@ public class ArrowsModule extends Module {
    public final Setting<Color> friends;
    public final TimedFloatAnimator timedFloatAnimator;
    public final Setting<Color> color;
-   public static final Identifier identifier = Identifier.of("phoboslite", "textures/ui/arrow.png");
+   public static final Identifier identifier = Identifier.of("phobos", "textures/ui/arrow.png");
 
    public Color resolveColor(UUID uUID) {
       return ColorUtils.resolveColor2(this.phobosClient, uUID, this.color.getValue(), this.friends.getValue(), this.enemies.getValue());

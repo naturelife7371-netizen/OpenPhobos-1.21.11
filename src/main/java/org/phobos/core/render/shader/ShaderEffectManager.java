@@ -117,32 +117,32 @@ public class ShaderEffectManager extends Feature {
 
    public void run() {
       Profiler.handleText2("Shaders");
-      postEffectShader8 = ShaderRegistry.getINSTANCE().resolvePostEffectShader(Identifier.of("phoboslite", "shaders/post/gradient.json"));
-      postEffectShader4 = ShaderRegistry.getINSTANCE().resolvePostEffectShader(Identifier.of("phoboslite", "shaders/post/color.json"));
-      postEffectShader2 = ShaderRegistry.getINSTANCE().resolvePostEffectShader(Identifier.of("phoboslite", "shaders/post/circle.json"));
-      postEffectShader6 = ShaderRegistry.getINSTANCE().resolvePostEffectShader(Identifier.of("phoboslite", "shaders/post/texture.json"));
-      postEffectShader7 = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phoboslite", "shaders/post/gradient.json"), postEffectShader -> {
+      postEffectShader8 = ShaderRegistry.getINSTANCE().resolvePostEffectShader(Identifier.of("phobos", "shaders/post/gradient.json"));
+      postEffectShader4 = ShaderRegistry.getINSTANCE().resolvePostEffectShader(Identifier.of("phobos", "shaders/post/color.json"));
+      postEffectShader2 = ShaderRegistry.getINSTANCE().resolvePostEffectShader(Identifier.of("phobos", "shaders/post/circle.json"));
+      postEffectShader6 = ShaderRegistry.getINSTANCE().resolvePostEffectShader(Identifier.of("phobos", "shaders/post/texture.json"));
+      postEffectShader7 = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phobos", "shaders/post/gradient.json"), postEffectShader -> {
          PostEffectProcessor postEffectProcessor = postEffectShader.getPostEffectProcessor();
          if (postEffectProcessor != null) {
             ((IPostEffectProcessor)(Object)postEffectProcessor).createBuffer("bufIn", mc.worldRenderer.getEntityOutlinesFramebuffer());
             ((IPostEffectProcessor)(Object)postEffectProcessor).createBuffer("bufOut", mc.worldRenderer.getEntityOutlinesFramebuffer());
          }
       });
-      postEffectShader = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phoboslite", "shaders/post/color.json"), postEffectShader -> {
+      postEffectShader = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phobos", "shaders/post/color.json"), postEffectShader -> {
          PostEffectProcessor postEffectProcessor = postEffectShader.getPostEffectProcessor();
          if (postEffectProcessor != null) {
             ((IPostEffectProcessor)(Object)postEffectProcessor).createBuffer("bufIn", mc.worldRenderer.getEntityOutlinesFramebuffer());
             ((IPostEffectProcessor)(Object)postEffectProcessor).createBuffer("bufOut", mc.worldRenderer.getEntityOutlinesFramebuffer());
          }
       });
-      postEffectShader5 = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phoboslite", "shaders/post/circle.json"), postEffectShader -> {
+      postEffectShader5 = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phobos", "shaders/post/circle.json"), postEffectShader -> {
          PostEffectProcessor postEffectProcessor = postEffectShader.getPostEffectProcessor();
          if (postEffectProcessor != null) {
             ((IPostEffectProcessor)(Object)postEffectProcessor).createBuffer("bufIn", mc.worldRenderer.getEntityOutlinesFramebuffer());
             ((IPostEffectProcessor)(Object)postEffectProcessor).createBuffer("bufOut", mc.worldRenderer.getEntityOutlinesFramebuffer());
          }
       });
-      postEffectShader3 = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phoboslite", "shaders/post/texture.json"), postEffectShader -> {
+      postEffectShader3 = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phobos", "shaders/post/texture.json"), postEffectShader -> {
          PostEffectProcessor postEffectProcessor = postEffectShader.getPostEffectProcessor();
          if (postEffectProcessor != null) {
             ((IPostEffectProcessor)(Object)postEffectProcessor).createBuffer("bufIn", mc.worldRenderer.getEntityOutlinesFramebuffer());

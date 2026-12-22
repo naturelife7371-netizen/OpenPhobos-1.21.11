@@ -11,7 +11,7 @@ import org.phobos.api.ShaderProgramHandle;
 
 public class LinesFluidShader implements MinecraftHolder {
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "rendertype_lines_fluid"), VertexFormats.POSITION_COLOR_NORMAL);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "rendertype_lines_fluid"), VertexFormats.POSITION_COLOR_NORMAL);
    public FloatUniform2 floatUniform2;
    public FloatUniform1 floatUniform1;
 

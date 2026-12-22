@@ -18,6 +18,8 @@ import org.phobos.api.PostEffectShader;
 public final class ShaderManager implements ShaderRegistry {
    public static final ShaderManager INSTANCE = new ShaderManager();
    public final Set<ManagedShader<?>> managedShaderSet = new ReferenceOpenHashSet();
+   private ResourceFactory resourceFactory;
+   private int retryCount;
 
    @Override
    public ShaderProgramHandle resolveShaderProgramHandle(Identifier identifier, VertexFormat vertexFormat, Consumer<ShaderProgramHandle> consumer) {
@@ -31,13 +33,27 @@ public final class ShaderManager implements ShaderRegistry {
          for (ManagedShader<?> managedShader : this.managedShaderSet) {
             if (managedShader.check()) {
                managedShader.handleInt(i, i2);
+            } else if (this.resourceFactory != null && this.retryCount < 300) {
+               try {
+                  managedShader.handleResourceFactory(this.resourceFactory);
+               } catch (java.io.IOException ioException) {
+               }
             }
+         }
+
+         if (this.resourceFactory != null) {
+            this.retryCount++;
          }
       }
    }
 
    public ShaderManager() {
-      WindowCallback.windowCallbackEvent
+net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
+         if (this.resourceFactory != null) {
+            this.handleResourceFactory(this.resourceFactory);
+         }
+      });
+            WindowCallback.windowCallbackEvent
          .register((WindowCallback)(minecraftClient, window) -> this.handleInt2(window.getFramebufferWidth(), window.getFramebufferHeight()));
       WorldRendererCallback.worldRendererCallbackEvent.register((WorldRendererCallback)worldRenderer -> {
          Window window = MinecraftClient.getInstance().getWindow();

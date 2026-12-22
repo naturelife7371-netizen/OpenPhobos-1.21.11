@@ -23,7 +23,7 @@ public class PlasmaThemeShader implements MinecraftHolder {
    public FloatUniform2 floatUniform2;
    public Framebuffer framebuffer;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "theme_shader_plasma"), VertexFormats.POSITION);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "theme_shader_plasma"), VertexFormats.POSITION);
 
    public PlasmaThemeShader() {
       this.run();

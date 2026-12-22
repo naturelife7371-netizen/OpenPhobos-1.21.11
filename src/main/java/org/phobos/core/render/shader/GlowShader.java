@@ -25,7 +25,7 @@ public class GlowShader implements MinecraftHolder {
    public FloatUniform2 floatUniform22;
    public FloatUniform1 floatUniform1;
    public FloatUniform2 floatUniform23;
-   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phoboslite", "c_glow"), VertexFormats.POSITION);
+   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phobos", "c_glow"), VertexFormats.POSITION);
 
    public void run3() {
       Framebuffer framebuffer = MinecraftClient.getInstance().getFramebuffer();

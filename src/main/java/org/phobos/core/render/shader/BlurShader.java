@@ -24,7 +24,7 @@ public class BlurShader implements MinecraftHolder {
    public FloatUniform2 floatUniform22;
    public FloatUniform4 floatUniform4;
    public FloatUniform1 floatUniform12;
-   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phoboslite", "blur"), VertexFormats.POSITION);
+   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phobos", "blur"), VertexFormats.POSITION);
    public TextureUniform textureUniform;
    public FloatUniform2 floatUniform23;
    public FloatUniform1 floatUniform13;

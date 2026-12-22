@@ -23,7 +23,7 @@ public class FXAAModule extends Module {
    public FXAAModule(PhobosClient phobosClient) {
       super(phobosClient, "FXAA", Categories.render, "FXAA filtering");
       this.delta = new NumberSetting<>("Delta", 128.0F, 64.0F, 256.0F).resolveSetting6(this);
-      this.postEffectShader = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phoboslite", "shaders/post/fxaa.json"), postEffectShader -> {
+      this.postEffectShader = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phobos", "shaders/post/fxaa.json"), postEffectShader -> {
          postEffectShader.handleText5("resolution", mc.getWindow().getScaledWidth(), mc.getWindow().getScaledHeight());
          postEffectShader.handleText2("span", this.value3());
          postEffectShader.handleText2("multiplication", this.value2());

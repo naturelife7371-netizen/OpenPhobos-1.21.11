@@ -13,7 +13,7 @@ import org.phobos.api.ShaderProgramHandle;
 public class PositionNoiseShader implements MinecraftHolder {
    public FloatUniform2 floatUniform2;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "position_noise"), VertexFormats.POSITION_COLOR);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "position_noise"), VertexFormats.POSITION_COLOR);
    public FloatUniform1 floatUniform1;
 
    public void run3() {

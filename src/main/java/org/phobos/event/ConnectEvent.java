@@ -47,6 +47,6 @@ public class ConnectEvent implements ObjectRef<ConnectEvent> {
    }
 
    public ConnectEvent resolveConnectEvent3(String text) {
-      return this.resolveConnectEvent2(text, "phoboslite");
+      return this.resolveConnectEvent2(text, "phobos");
    }
 }

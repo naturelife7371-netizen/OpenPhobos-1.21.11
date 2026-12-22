@@ -134,7 +134,7 @@ public class AmbienceModule extends Module {
       this.lightningColor = this.resolveSetting2(new ColorSetting("LightningColor", Color.WHITE).getColorSetting());
       this.hit = this.resolveSetting2(new BooleanSetting("Hit"));
       this.hitColor = this.resolveSetting2(new ColorSetting("HitColor", Color.WHITE).getColorSetting());
-      this.postEffectShader = ShaderRegistry.getINSTANCE().resolvePostEffectShader(Identifier.of("phoboslite", "shaders/post/bloom.json"));
+      this.postEffectShader = ShaderRegistry.getINSTANCE().resolvePostEffectShader(Identifier.of("phobos", "shaders/post/bloom.json"));
       this.longValue = 0L;
       this.resolveSettingGroup(this.light, this.lightColor);
       this.resolveSettingGroup(this.sky, this.skyMode, this.skyColor, this.skyLocation, this.skyType, this.skyName);

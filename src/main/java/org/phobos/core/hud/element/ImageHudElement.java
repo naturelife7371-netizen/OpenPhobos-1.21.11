@@ -23,7 +23,7 @@ import org.phobos.core.setting.StringSetting;
 
 public class ImageHudElement extends HudElement {
    public NativeImageBackedTexture nativeImageBackedTexture;
-   public final Identifier textureId = Identifier.of("phoboslite", "hud/image_" + Integer.toHexString(System.identityHashCode(this)));
+   public final Identifier textureId = Identifier.of("phobos", "hud/image_" + Integer.toHexString(System.identityHashCode(this)));
    public final Setting<String> path = this.resolveSetting2(new StringSetting("Path", ""));
    public final ReentrantLock reentrantLock;
    public final Setting<Float> width = this.resolveSetting2(new NumberSetting<>("Width", 1.0F, 0.01F, 5.0F));

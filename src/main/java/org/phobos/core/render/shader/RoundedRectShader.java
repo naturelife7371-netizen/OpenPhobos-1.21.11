@@ -14,7 +14,7 @@ import org.phobos.api.ShaderProgramHandle;
 public class RoundedRectShader implements MinecraftHolder {
    public FloatUniform2 floatUniform2;
    public FloatUniform1 floatUniform1;
-   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phoboslite", "hud"), VertexFormats.POSITION);
+   public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE().resolveShaderProgramHandle2(Identifier.of("phobos", "hud"), VertexFormats.POSITION);
    public FloatUniform4 floatUniform4;
    public FloatUniform2 floatUniform22;
 

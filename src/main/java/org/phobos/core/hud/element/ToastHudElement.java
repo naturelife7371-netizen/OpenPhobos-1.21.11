@@ -13,25 +13,25 @@ import org.phobos.core.render.RenderUtils;
 import org.phobos.core.task.TaskScheduler;
 
 public class ToastHudElement extends HudElement {
-   public static final Identifier identifier = Identifier.of("phoboslite", "textures/icons/future.png");
+   public static final Identifier identifier = Identifier.of("phobos", "textures/icons/future.png");
    public final TaskScheduler taskScheduler;
    public final FloatAnimator floatAnimator;
    public final FloatAnimator floatAnimator2;
    public final FloatAnimator floatAnimator3;
    public float floatValue9;
    public String text;
-   public static final Identifier identifier2 = Identifier.of("phoboslite", "textures/icons/info.png");
-   public static final Identifier identifier3 = Identifier.of("phoboslite", "textures/icons/plus.png");
+   public static final Identifier identifier2 = Identifier.of("phobos", "textures/icons/info.png");
+   public static final Identifier identifier3 = Identifier.of("phobos", "textures/icons/plus.png");
    public int intValue;
    public final Color color;
    public Identifier identifier4;
-   public static final Identifier identifier5 = Identifier.of("phoboslite", "textures/icons/back.png");
+   public static final Identifier identifier5 = Identifier.of("phobos", "textures/icons/back.png");
    public final FloatAnimator floatAnimator4;
-   public static final Identifier identifier6 = Identifier.of("phoboslite", "textures/icons/cancel.png");
+   public static final Identifier identifier6 = Identifier.of("phobos", "textures/icons/cancel.png");
    public long longValue;
    public final List<ToastHudElement.Notification> notificationList = new ArrayList<>();
    public long longValue2;
-   public static final Identifier identifier7 = Identifier.of("phoboslite", "textures/icons/check.png");
+   public static final Identifier identifier7 = Identifier.of("phobos", "textures/icons/check.png");
 
    @Override
    public void handleDrawContext2(DrawContext drawContext, int i, int i2) {

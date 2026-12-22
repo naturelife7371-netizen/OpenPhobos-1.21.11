@@ -17,7 +17,7 @@ public class LinesDissolveShader implements MinecraftHolder {
    public IntUniform1 intUniform1;
    public FloatUniform1 floatUniform1;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "lines_dissolve"), VertexFormats.POSITION_COLOR_NORMAL);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "lines_dissolve"), VertexFormats.POSITION_COLOR_NORMAL);
    public FloatUniform3 floatUniform3;
    public FloatUniform3 floatUniform32;
    public FloatUniform2 floatUniform2;

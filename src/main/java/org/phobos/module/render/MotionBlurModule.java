@@ -31,7 +31,7 @@ public class MotionBlurModule extends Module {
       super(phobosClient, "MotionBlur", Categories.render, "Adds motion blur");
       this.vignette = this.resolveSetting2(new BooleanSetting("Vignette"));
       this.scale = this.resolveSetting2(new NumberSetting<>("Scale", 0.25F, 0.0F, 5.0F));
-      this.postEffectShader = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phoboslite", "shaders/post/motion_blur.json"), postEffectShader -> {
+      this.postEffectShader = ShaderRegistry.getINSTANCE().resolvePostEffectShader2(Identifier.of("phobos", "shaders/post/motion_blur.json"), postEffectShader -> {
          postEffectShader.handleText2("BlendFactor", this.value());
          postEffectShader.handleText2("Falloff", this.scale.getValue());
          postEffectShader.handleText2("Sample0", this.vignette.getValue() ? 1.0F : 0.0F);

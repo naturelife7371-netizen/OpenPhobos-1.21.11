@@ -11,7 +11,7 @@ import org.phobos.api.ShaderProgramHandle;
 
 public class PositionFluxShader implements MinecraftHolder {
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "position_flux"), VertexFormats.POSITION_COLOR);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "position_flux"), VertexFormats.POSITION_COLOR);
    public FloatUniform1 floatUniform1;
    public FloatUniform2 floatUniform2;
 

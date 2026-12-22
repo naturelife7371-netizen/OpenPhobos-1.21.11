@@ -19,7 +19,7 @@ public class MulticolorShader implements ColoredUniformOwner, MinecraftHolder {
    public FloatUniform2 floatUniform2;
    public FloatUniform4 floatUniform42;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "multicolor"), VertexFormats.POSITION_COLOR);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "multicolor"), VertexFormats.POSITION_COLOR);
 
    public FloatUniform4 getFloatUniform42() {
       return this.floatUniform42;

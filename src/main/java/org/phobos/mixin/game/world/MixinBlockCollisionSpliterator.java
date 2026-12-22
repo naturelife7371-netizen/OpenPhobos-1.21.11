@@ -21,11 +21,11 @@ public abstract class MixinBlockCollisionSpliterator implements EventSubscriber,
       method = "computeNext",
       at = @At(
          value = "INVOKE",
-         target = "Lnet/minecraft/block/BlockState;getCollisionShape(Lnet/minecraft/world/BlockView;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/ShapeContext;)Lnet/minecraft/util/shape/VoxelShape;"
+         target = "Lnet/minecraft/block/ShapeContext;getCollisionShape(Lnet/minecraft/block/BlockState;Lnet/minecraft/world/BlockView;Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/util/shape/VoxelShape;"
       )
    )
-   private VoxelShape computeNextHook(BlockState state, BlockView world, BlockPos pos, ShapeContext context, Operation<VoxelShape> operator) {
-      VoxelShape shape = (VoxelShape)operator.call(new Object[]{state, world, pos, context});
+   private VoxelShape computeNextHook(ShapeContext shapeContext, BlockState state, BlockView world, BlockPos pos, Operation<VoxelShape> operator) {
+      VoxelShape shape = (VoxelShape)operator.call(new Object[]{state, world, pos});
       if (world != mc.world) {
          return shape;
       }

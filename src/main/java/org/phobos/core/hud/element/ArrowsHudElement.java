@@ -33,8 +33,8 @@ import org.phobos.core.user.UserTagManager;
 
 public class ArrowsHudElement extends HudElement {
    public final Setting<Double> playersRadius;
-   public static final ImageTexture imageTexture = ImageTexture.resolveImageTexture2("phoboslite", "textures/ui/arrow.png", true);
-   public static final Identifier arrowTextureId = Identifier.of("phoboslite", "hud/arrow");
+   public static final ImageTexture imageTexture = ImageTexture.resolveImageTexture2("phobos", "textures/ui/arrow.png", true);
+   public static final Identifier arrowTextureId = Identifier.of("phobos", "hud/arrow");
    public boolean textureRegistered;
    public final Setting<Float> pingsSize;
    public final Setting<Boolean> players;

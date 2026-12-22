@@ -1,17 +1,47 @@
 {
-  "lobotomy": {
+  "hard": {
     "sounds": [
-      "phobos:lobotomy"
+      "phoboslite:hard"
     ]
   },
-  "click": {
+  "metal": {
     "sounds": [
-      "phobos:click"
+      "phoboslite:metal"
     ]
   },
-  "switch": {
+  "normal": {
     "sounds": [
-      "phobos:switch"
+      "phoboslite:normal"
+    ]
+  },
+  "overwatch": {
+    "sounds": [
+      "phoboslite:overwatch"
+    ]
+  },
+  "shot": {
+    "sounds": [
+      "phoboslite:shot"
+    ]
+  },
+  "soft": {
+    "sounds": [
+      "phoboslite:soft"
+    ]
+  },
+  "sword": {
+    "sounds": [
+      "phoboslite:sword"
+    ]
+  },
+  "wood": {
+    "sounds": [
+      "phoboslite:wood"
+    ]
+  },
+  "vine": {
+    "sounds": [
+      "phoboslite:vine"
     ]
   }
 }

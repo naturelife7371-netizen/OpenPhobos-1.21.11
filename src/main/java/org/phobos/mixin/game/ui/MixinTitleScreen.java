@@ -68,7 +68,7 @@ public abstract class MixinTitleScreen extends MixinScreen implements EventSubsc
    @Unique
    private String text = null;
    @Unique
-   private static final Identifier LOGO = Identifier.of("phoboslite", "textures/logo.png");
+   private static final Identifier LOGO = Identifier.of("phobos", "textures/logo.png");
 
    @Unique
    @Override

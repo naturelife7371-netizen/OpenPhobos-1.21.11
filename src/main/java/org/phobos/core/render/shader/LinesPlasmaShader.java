@@ -16,7 +16,7 @@ import org.phobos.core.render.ColorUtils;
 public class LinesPlasmaShader implements MinecraftHolder {
    public FloatUniform1 floatUniform1;
    public static final ShaderProgramHandle shaderProgramHandle = ShaderRegistry.getINSTANCE()
-      .resolveShaderProgramHandle2(Identifier.of("phoboslite", "rendertype_lines_plasma"), VertexFormats.POSITION_COLOR_NORMAL);
+      .resolveShaderProgramHandle2(Identifier.of("phobos", "rendertype_lines_plasma"), VertexFormats.POSITION_COLOR_NORMAL);
    public FloatUniform4 floatUniform4;
    public FloatUniform2 floatUniform2;
    public FloatUniform4 floatUniform42;
