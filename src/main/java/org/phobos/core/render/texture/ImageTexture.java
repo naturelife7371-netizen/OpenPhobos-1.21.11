@@ -18,12 +18,14 @@ public class ImageTexture {
          throw new IllegalArgumentException("Unable to find path: " + text3);
       }
 
-      try {
-         NativeImage nativeImage = NativeImage.read(inputStream);
-         this.nativeImageBackedTexture = new NativeImageBackedTexture(() -> "phobos_image", nativeImage);
-      } catch (Throwable throwable) {
-         throw new IllegalArgumentException("Failed to parse image", throwable);
-      }
+      net.minecraft.client.MinecraftClient.getInstance().execute(() -> {
+         try {
+            NativeImage nativeImage = NativeImage.read(inputStream);
+            this.nativeImageBackedTexture = new NativeImageBackedTexture(() -> "phobos_image", nativeImage);
+         } catch (Throwable throwable) {
+            throw new IllegalArgumentException("Failed to parse image", throwable);
+         }
+      });
 
       this.flag = !flag;
       return this;
@@ -34,6 +36,9 @@ public class ImageTexture {
    }
 
    public void run() {
+      if (this.nativeImageBackedTexture == null) {
+         return;
+      }
       GlStateManager._activeTexture(33984);
       GlStateManager._bindTexture(((GlTexture)this.nativeImageBackedTexture.getGlTexture()).getGlId());
       if (!this.flag) {

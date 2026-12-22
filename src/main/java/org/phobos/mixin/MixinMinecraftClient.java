@@ -44,6 +44,7 @@ import net.minecraft.util.crash.CrashReport;
 import net.minecraft.util.crash.CrashException;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.profiler.Profiler;
+import net.minecraft.util.profiler.Profilers;
 import org.earthhack.mixin.EventSubscriber;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
@@ -150,8 +151,6 @@ public abstract class MixinMinecraftClient implements EventSubscriber {
    @Final
    private Window window;
    @Shadow
-   private Profiler profiler;
-   @Shadow
    public int attackCooldown;
    @Shadow
    @Nullable
@@ -194,8 +193,8 @@ public abstract class MixinMinecraftClient implements EventSubscriber {
    @Shadow
    protected abstract void handleInputEvents();
 
-   @Inject(method = "disconnect(Lnet/minecraft/client/gui/screen/Screen;)V", at = @At("RETURN"))
-   private void disconnectHook(Screen disconnectionScreen, CallbackInfo ci) {
+   @Inject(method = "disconnect(Lnet/minecraft/client/gui/screen/Screen;Z)V", at = @At("RETURN"))
+   private void disconnectHook(Screen disconnectionScreen, boolean transferring, CallbackInfo ci) {
       this.invoke(new DisconnectEvent());
    }
 
@@ -276,18 +275,18 @@ public abstract class MixinMinecraftClient implements EventSubscriber {
             this.itemUseCooldown--;
          }
 
-         this.profiler.push("gui");
+         Profilers.get().push("gui");
          this.messageHandler.processDelayedMessages();
          this.inGameHud.tick(this.paused);
-         this.profiler.pop();
+         Profilers.get().pop();
          this.gameRenderer.updateCrosshairTarget(1.0F);
          this.tutorialManager.tick(this.world, this.crosshairTarget);
-         this.profiler.push("gameMode");
+         Profilers.get().push("gameMode");
          if (!this.paused && this.world != null) {
             this.interactionManager.tick();
          }
 
-         this.profiler.swap("textures");
+         Profilers.get().swap("textures");
          if (this.shouldTick()) {
             this.textureManager.tick();
          }
@@ -321,7 +320,7 @@ public abstract class MixinMinecraftClient implements EventSubscriber {
          }
 
          if (this.overlay == null && this.currentScreen == null) {
-            this.profiler.swap("Keybindings");
+            Profilers.get().swap("Keybindings");
             this.handleInputEvents();
             if (this.attackCooldown > 0) {
                this.attackCooldown--;
@@ -329,12 +328,12 @@ public abstract class MixinMinecraftClient implements EventSubscriber {
          }
 
          if (this.world != null) {
-            this.profiler.swap("gameRenderer");
+            Profilers.get().swap("gameRenderer");
             if (!this.paused) {
                this.gameRenderer.tick();
             }
 
-            this.profiler.swap("levelRenderer");
+            Profilers.get().swap("levelRenderer");
             if (!this.paused) {
                this.worldRenderer.tick(this.gameRenderer.getCamera());
             }
@@ -348,23 +347,23 @@ public abstract class MixinMinecraftClient implements EventSubscriber {
 
          this.soundManager.tick(this.paused);
          if (this.world != null) {
-            this.profiler.swap("animateTick");
+            Profilers.get().swap("animateTick");
             if (!this.paused && this.shouldTick()) {
                this.world.doRandomBlockDisplayTicks(this.player.getBlockX(), this.player.getBlockY(), this.player.getBlockZ());
             }
 
-            this.profiler.swap("particles");
+            Profilers.get().swap("particles");
             if (!this.paused && this.shouldTick()) {
                this.particleManager.tick();
             }
          } else if (this.integratedServerConnection != null) {
-            this.profiler.swap("pendingConnection");
+            Profilers.get().swap("pendingConnection");
             this.integratedServerConnection.tick();
          }
 
-         this.profiler.swap("keyboard");
+         Profilers.get().swap("keyboard");
          this.keyboard.pollDebugCrash();
-         this.profiler.pop();
+         Profilers.get().pop();
       }
    }
 
@@ -430,7 +429,7 @@ public abstract class MixinMinecraftClient implements EventSubscriber {
    }
 
    @Inject(method = "disconnect(Lnet/minecraft/client/gui/screen/Screen;Z)V", at = @At("HEAD"))
-   private void disconnectHook(Screen disconnectionScreen, boolean transferring, CallbackInfo ci) {
+   private void disconnectHook2(Screen disconnectionScreen, boolean transferring, CallbackInfo ci) {
       this.invoke(new DisconnectEvent2());
    }
 
@@ -598,7 +597,7 @@ public abstract class MixinMinecraftClient implements EventSubscriber {
 
    @Inject(
       method = "setScreen",
-      at = @At(value = "NEW", target = "(Lnet/minecraft/text/Text;Z)Lnet/minecraft/client/gui/screen/DeathScreen;"),
+      at = @At(value = "NEW", target = "(Lnet/minecraft/text/Text;ZLnet/minecraft/client/network/ClientPlayerEntity;)Lnet/minecraft/client/gui/screen/DeathScreen;"),
       cancellable = true
    )
    public void deathScreenHook(Screen screen, CallbackInfo ci) {

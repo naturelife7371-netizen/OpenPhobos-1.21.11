@@ -1,31 +1,24 @@
 package org.phobos.mixin.game.render.internal;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.systems.RenderSystem;
-import java.awt.Color;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.PostEffectProcessor;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.particle.Particle;
 import net.minecraft.client.render.BufferBuilder;
-import net.minecraft.client.render.BufferBuilderStorage;
 import net.minecraft.client.render.Camera;
 import net.minecraft.client.render.FrameGraphBuilder;
-import net.minecraft.client.render.GameRenderer;
-import net.minecraft.client.render.LightmapTextureManager;
-import net.minecraft.client.render.OutlineVertexConsumerProvider;
 import net.minecraft.client.render.RenderTickCounter;
 import net.minecraft.client.render.Tessellator;
-import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.VertexFormats;
 import net.minecraft.client.render.WorldRenderer;
 import com.mojang.blaze3d.vertex.VertexFormat.DrawMode;
+import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.EntityRenderManager;
+import net.minecraft.client.render.entity.state.EntityRenderState;
+import net.minecraft.client.render.state.WorldRenderState;
 import net.minecraft.client.util.math.MatrixStack;
+import net.minecraft.client.util.memory.ObjectAllocator;
 import net.minecraft.entity.Entity;
-import net.minecraft.particle.ParticleEffect;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
@@ -38,28 +31,21 @@ import net.minecraft.world.Heightmap.Type;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.Biome.Precipitation;
 import org.earthhack.mixin.EventSubscriber;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
+import org.joml.Vector4f;
 import org.phobos.api.WorldRendererCallback;
 import org.phobos.api.MinecraftHolder;
 import org.phobos.core.render.Rect4f;
 import org.phobos.core.render.RenderContext;
 import org.phobos.core.entity.EntityFadeManager;
 import org.phobos.core.render.shader.ShaderEffectManager;
-import org.phobos.core.fakeplayer.FakePlayer;
 import org.phobos.core.util.BufferUtils;
 import org.phobos.core.ClientHolder;
-import org.phobos.core.net.LagState;
 import org.phobos.core.render.Render3d;
 import org.phobos.core.render.texture.SkyboxTextureUtils;
-import org.phobos.event.DrawBlockOutlineEvent;
 import org.phobos.event.PreRenderEvent;
 import org.phobos.event.RenderSkyEvent;
-import org.phobos.event.SpawnEvent;
 import org.phobos.module.render.AmbienceModule;
-import org.phobos.module.render.AnimationsModule;
-import org.phobos.module.render.BlockHighlightModule;
-import org.phobos.module.render.FreecamModule;
 import org.phobos.module.render.ShaderModule;
 import org.phobos.module.misc.WeatherModule;
 import org.spongepowered.asm.mixin.Final;
@@ -68,10 +54,8 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.mojang.blaze3d.opengl.GlStateManager;
 
 @Mixin(value = WorldRenderer.class, priority = Integer.MAX_VALUE)
@@ -79,6 +63,9 @@ public abstract class MixinWorldRenderer implements MinecraftHolder, EventSubscr
    @Shadow
    @Final
    private MinecraftClient client;
+   @Shadow
+   @Final
+   private EntityRenderManager entityRenderManager;
    @Shadow
    private int ticks;
    @Unique
@@ -90,15 +77,25 @@ public abstract class MixinWorldRenderer implements MinecraftHolder, EventSubscr
       new Rect4f(0.6666667F, 0.5F, 1.0F, 1.0F),
       new Rect4f(0.0F, 0.5F, 0.33333334F, 1.0F)
    };
-   @Redirect(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gl/PostEffectProcessor;render(F)V", ordinal = 0))
-   private void replaceShaderHook(PostEffectProcessor instance, float tickDelta) {
+
+   @Redirect(
+      method = "render",
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/gl/PostEffectProcessor;render(Lnet/minecraft/client/render/FrameGraphBuilder;IILnet/minecraft/client/gl/PostEffectProcessor$FramebufferSet;)V",
+         ordinal = 0
+      )
+   )
+   private void replaceShaderHook(
+      PostEffectProcessor instance, FrameGraphBuilder builder, int textureWidth, int textureHeight, PostEffectProcessor.FramebufferSet framebufferSet
+   ) {
       ShaderModule module = ShaderModule.getShaderModule();
       if (module == null) {
-         instance.render(mc.getFramebuffer(), net.minecraft.client.util.memory.ObjectAllocator.TRIVIAL);
+         instance.render(builder, textureWidth, textureHeight, framebufferSet);
       } else {
          ShaderEffectManager.Shader shader = module.shaderSetting.getValue();
          if (!module.check7() || mc.world == null) {
-            instance.render(mc.getFramebuffer(), net.minecraft.client.util.memory.ObjectAllocator.TRIVIAL);
+            instance.render(builder, textureWidth, textureHeight, framebufferSet);
          } else if (!ClientHolder.getPhobosClient().getShaderEffectManager().check()) {
             ClientHolder.getPhobosClient()
                .getShaderEffectManager()
@@ -109,29 +106,27 @@ public abstract class MixinWorldRenderer implements MinecraftHolder, EventSubscr
 
    @Inject(method = "render", at = @At("HEAD"))
    private void preRenderHook(
+      ObjectAllocator allocator,
       RenderTickCounter tickCounter,
       boolean renderBlockOutline,
       Camera camera,
-      GameRenderer gameRenderer,
-      LightmapTextureManager lightmapTextureManager,
-      Matrix4f matrix4f,
-      Matrix4f matrix4f2,
+      Matrix4f positionMatrix,
+      Matrix4f basicProjectionMatrix,
+      Matrix4f projectionMatrix,
+      GpuBufferSlice fogBuffer,
+      Vector4f fogColor,
+      boolean renderSky,
       CallbackInfo ci
    ) {
       this.invoke(new PreRenderEvent(camera));
    }
 
-   @Redirect(method = "render", at = @At(value = "NEW", target = "()Lnet/minecraft/client/util/math/MatrixStack;"))
-   private MatrixStack renderMatrixHook() {
-      MatrixStack matrices = new MatrixStack();
-      Vec3d pos = mc.gameRenderer.getCamera().getCameraPos();
-      double cameraX = pos.getX();
-      double cameraY = pos.getY();
-      double cameraZ = pos.getZ();
+   @Inject(method = "pushEntityRenders", at = @At("HEAD"))
+   private void renderMatrixHook(MatrixStack matrices, WorldRenderState renderStates, OrderedRenderCommandQueue queue, CallbackInfo ci) {
+      Vec3d pos = renderStates.cameraRenderState.pos;
       EntityFadeManager.handleEntityRenderDispatcher2(
-         mc.getEntityRenderDispatcher(), matrices, cameraX, cameraY, cameraZ, mc.getRenderTickCounter().getTickProgress(false)
+         mc.getEntityRenderDispatcher(), matrices, pos.getX(), pos.getY(), pos.getZ(), mc.getRenderTickCounter().getTickProgress(false)
       );
-      return matrices;
    }
 
    @Inject(method = "renderWeather", at = @At("HEAD"), cancellable = true)
@@ -411,60 +406,46 @@ public abstract class MixinWorldRenderer implements MinecraftHolder, EventSubscr
       ((WorldRendererCallback)WorldRendererCallback.worldRendererCallbackEvent.invoker()).handleWorldRenderer((WorldRenderer)(Object)this);
    }
 
-   @Inject(
-      method = "spawnParticle(Lnet/minecraft/particle/ParticleEffect;ZZDDDDDD)Lnet/minecraft/client/particle/Particle;",
-      at = @At("HEAD"),
-      cancellable = true
+   @Redirect(
+      method = "fillEntityRenderStates",
+      at = @At(
+         value = "INVOKE",
+         target = "Lnet/minecraft/client/render/WorldRenderer;getAndUpdateRenderState(Lnet/minecraft/entity/Entity;F)Lnet/minecraft/client/render/entity/state/EntityRenderState;"
+      )
    )
-   private void spawnHook(
-      ParticleEffect parameters,
-      boolean alwaysSpawn,
-      boolean canSpawnOnMinimal,
-      double x,
-      double y,
-      double z,
-      double velocityX,
-      double velocityY,
-      double velocityZ,
-      CallbackInfoReturnable<Particle> cir
-   ) {
-      this.invoke(new SpawnEvent(parameters.getType()), cir);
-   }
-
-   @Redirect(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/OutlineVertexConsumerProvider;setColor(IIII)V"))
-   private void renderHook(OutlineVertexConsumerProvider instance, int red, int green, int blue, int alpha, @Local Entity entity) {
+   private EntityRenderState renderHook(WorldRenderer instance, Entity entity, float tickProgress) {
+      EntityRenderState state = this.entityRenderManager.getAndUpdateRenderState(entity, tickProgress);
       ShaderModule module = ShaderModule.getShaderModule();
-      int color = alpha << 24 | red << 16 | green << 8 | blue;
-      if (module == null) {
-         instance.setColor(color);
-      } else if (module.check7() && mc.world != null) {
-         Color abstractColor = module.resolveColor(entity);
-         instance.setColor(abstractColor.getAlpha() << 24 | abstractColor.getRed() << 16 | abstractColor.getGreen() << 8 | abstractColor.getBlue());
-      } else {
-         instance.setColor(color);
+      if (module != null && module.check7() && mc.world != null && state.outlineColor != 0) {
+         state.outlineColor = module.resolveColor(entity).getRGB();
       }
+
+      return state;
    }
 
    @Inject(method = "render", at = @At("RETURN"))
    private void renderHook1(
+      ObjectAllocator allocator,
       RenderTickCounter tickCounter,
       boolean renderBlockOutline,
       Camera camera,
-      GameRenderer gameRenderer,
-      LightmapTextureManager lightmapTextureManager,
-      Matrix4f matrix4f,
-      Matrix4f matrix4f2,
+      Matrix4f positionMatrix,
+      Matrix4f basicProjectionMatrix,
+      Matrix4f projectionMatrix,
+      GpuBufferSlice fogBuffer,
+      Vector4f fogColor,
+      boolean renderSky,
       CallbackInfo ci
    ) {
       net.minecraft.util.profiler.Profilers.get().push("PhobosLite-World");
       MatrixStack matrixStack = new MatrixStack();
-      matrixStack.multiplyPositionMatrix(matrix4f);
+      matrixStack.multiplyPositionMatrix(positionMatrix);
       RenderContext event = RenderContext.getINSTANCE();
       event.setFloatValue(tickCounter.getTickProgress(false));
       event.setMatrixStack(matrixStack);
       event.setCamera(camera);
-      event.setMatrix4f(matrix4f);
-      event.setMatrix4f2(matrix4f2);
+      event.setMatrix4f(positionMatrix);
+      event.setMatrix4f2(projectionMatrix);
       this.invoke(event);
       net.minecraft.util.profiler.Profilers.get().pop();
    }

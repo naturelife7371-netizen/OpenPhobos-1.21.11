@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(CrimsonSporeFactory.class)
 public abstract class MixinCrimsonSporeFactory {
    @Redirect(
-      method = "createParticle(Lnet/minecraft/particle/SimpleParticleType;Lnet/minecraft/client/world/ClientWorld;DDDDDD)Lnet/minecraft/client/particle/Particle;",
+      method = "createParticle(Lnet/minecraft/particle/SimpleParticleType;Lnet/minecraft/client/world/ClientWorld;DDDDDDLnet/minecraft/util/math/random/Random;)Lnet/minecraft/client/particle/Particle;",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/WaterSuspendParticle;setColor(FFF)V")
    )
    private void createParticleHook(WaterSuspendParticle instance, float red, float green, float blue) {

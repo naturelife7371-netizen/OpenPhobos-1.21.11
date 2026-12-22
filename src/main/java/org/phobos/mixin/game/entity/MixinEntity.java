@@ -1,5 +1,10 @@
 package org.phobos.mixin.game.entity;
 
+import org.phobos.event.TrackedPositionUpdateEvent;
+import org.phobos.core.tick.TimeUtils;
+import net.minecraft.entity.PositionInterpolator;
+import net.minecraft.entity.LivingEntity;
+import java.util.Optional;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,6 +45,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Entity.class)
 public abstract class MixinEntity implements MinecraftHolder, EventSubscriber, IEntity {
+   @Unique
+   private long lastLerp;
+
    @Unique
    private boolean painted;
    @Unique
@@ -108,7 +116,7 @@ public abstract class MixinEntity implements MinecraftHolder, EventSubscriber, I
    public abstract void move(MovementType var1, Vec3d var2);
 
    @Shadow
-   public abstract World getWorld();
+   public abstract World getEntityWorld();
 
    @Shadow
    private static float[] collectStepHeights(Box collisionBox, List<VoxelShape> collisions, float f, float stepHeight) {
@@ -166,8 +174,8 @@ public abstract class MixinEntity implements MinecraftHolder, EventSubscriber, I
    @Inject(method = "adjustMovementForCollisions(Lnet/minecraft/util/math/Vec3d;)Lnet/minecraft/util/math/Vec3d;", at = @At("HEAD"), cancellable = true)
    private void adjustMovementForCollisions(Vec3d movement, CallbackInfoReturnable<Vec3d> cir) {
       Box box = this.getBoundingBox();
-      List<VoxelShape> list = this.getWorld().getEntityCollisions((Entity)(Object)this, box.stretch(movement));
-      Vec3d vec3d = movement.lengthSquared() == 0.0 ? movement : adjustMovementForCollisions((Entity)(Object)this, movement, box, this.getWorld(), list);
+      List<VoxelShape> list = this.getEntityWorld().getEntityCollisions((Entity)(Object)this, box.stretch(movement));
+      Vec3d vec3d = movement.lengthSquared() == 0.0 ? movement : adjustMovementForCollisions((Entity)(Object)this, movement, box, this.getEntityWorld(), list);
       boolean bl = movement.x != vec3d.x;
       boolean bl2 = movement.y != vec3d.y;
       boolean bl3 = movement.z != vec3d.z;
@@ -199,9 +207,7 @@ public abstract class MixinEntity implements MinecraftHolder, EventSubscriber, I
       cir.setReturnValue(vec3d);
    }
 
-   @Redirect(method = "move", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;playExtinguishSound()V"))
-   private void moveHook(Entity instance) {
-   }
+   
 
    @Override
    public void setPainted(boolean value) {
@@ -330,6 +336,27 @@ public abstract class MixinEntity implements MinecraftHolder, EventSubscriber, I
          float f = MathHelper.sin(yaw * (float) (Math.PI / 180.0));
          float g = MathHelper.cos(yaw * (float) (Math.PI / 180.0));
          cir.setReturnValue(new Vec3d(vec3d.x * g - vec3d.z * f, vec3d.y, vec3d.z * g + vec3d.x * f));
+      }
+   }
+
+   @Inject(
+      method = "updateTrackedPositionAndAngles(Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;)V",
+      at = @At("HEAD")
+   )
+   private void trackedPositionUpdateHook(
+      Optional<Vec3d> pos, Optional<Float> yaw, Optional<Float> pitch, CallbackInfo ci
+   ) {
+      if ((Object)this instanceof LivingEntity livingEntity) {
+         PositionInterpolator interpolator = livingEntity.getInterpolator();
+         Vec3d trackedPos = pos.orElse(interpolator.getLerpedPos());
+         float trackedYaw = yaw.orElse(interpolator.getLerpedYaw());
+         float trackedPitch = pitch.orElse(interpolator.getLerpedPitch());
+         this.invoke(
+            new TrackedPositionUpdateEvent(
+               livingEntity, trackedPos.x, trackedPos.y, trackedPos.z, trackedYaw, trackedPitch, this.lastLerp
+            )
+         );
+         this.lastLerp = TimeUtils.value();
       }
    }
 }

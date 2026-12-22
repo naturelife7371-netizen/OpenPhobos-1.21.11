@@ -32,7 +32,10 @@ public class PostProcessShader implements MinecraftHolder {
       }
 
       this.floatUniform2.handleFloat(framebuffer.textureWidth, framebuffer.textureHeight);
-      GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef());
+      net.minecraft.client.gl.ShaderProgram shaderProgram = shaderProgramHandle.getShaderProgram();
+      if (shaderProgram != null) {
+         GlStateManager._glUseProgram(shaderProgram.getGlRef());
+      }
    }
 
    public void run() {

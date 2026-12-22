@@ -2,28 +2,27 @@ package org.phobos.mixin.game.render.process;
 
 import net.minecraft.client.render.model.BakedQuad;
 import org.earthhack.ducks.IBakedQuad;
-import org.spongepowered.asm.mixin.Final;
+import org.joml.Vector3fc;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
 @Mixin(BakedQuad.class)
 public abstract class MixinBakedQuad implements IBakedQuad {
    @Shadow
-   @Final
-   protected int[] vertexData;
+   public abstract Vector3fc getPosition(int index);
 
    @Override
    public float getZ(int vertex) {
-      return Float.intBitsToFloat(this.vertexData[vertex * 8 + 2]);
+      return this.getPosition(vertex).z();
    }
 
    @Override
    public float getY(int vertex) {
-      return Float.intBitsToFloat(this.vertexData[vertex * 8 + 1]);
+      return this.getPosition(vertex).y();
    }
 
    @Override
    public float getX(int vertex) {
-      return Float.intBitsToFloat(this.vertexData[vertex * 8]);
+      return this.getPosition(vertex).x();
    }
 }

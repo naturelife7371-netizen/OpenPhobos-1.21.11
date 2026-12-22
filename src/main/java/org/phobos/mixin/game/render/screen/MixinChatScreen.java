@@ -1,6 +1,8 @@
 package org.phobos.mixin.game.render.screen;
 
 import java.awt.Color;
+import net.minecraft.client.font.DrawnTextConsumer;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ChatScreen;
 import net.minecraft.client.gui.widget.TextFieldWidget;
@@ -24,6 +26,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.At.Shift;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -43,7 +46,7 @@ public abstract class MixinChatScreen extends MixinScreen implements IChatScreen
       }
    }
 
-   @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/util/math/MatrixStack;pop()V", ordinal = 0), cancellable = true)
+   @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/hud/ChatHud;render(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/font/TextRenderer;IIIZZ)V", shift = Shift.AFTER), cancellable = true)
    private void renderHook2(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
       if (ChatModule.check2()) {
          ci.cancel();
@@ -60,13 +63,9 @@ public abstract class MixinChatScreen extends MixinScreen implements IChatScreen
       return this.chatField;
    }
 
-   @Shadow
-   @Nullable
-   protected abstract Style getTextStyleAt(double var1, double var3);
-
    @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
-   private void keyPressedHook(int keyCode, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
-      if (keyCode == 258) {
+   private void keyPressedHook(KeyInput keyInput, CallbackInfoReturnable<Boolean> cir) {
+      if (keyInput.key() == 258) {
          CommandManager manager = ClientHolder.getPhobosClient().getCommandManager();
          String suggestion = manager.getCommandCompletion().describe2();
          if (suggestion != null) {
@@ -76,33 +75,16 @@ public abstract class MixinChatScreen extends MixinScreen implements IChatScreen
       }
    }
 
-   @Inject(
-      method = "render",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/widget/TextFieldWidget;render(Lnet/minecraft/client/gui/DrawContext;IIF)V")
-   )
-   private void renderHook(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-      if (!ChatModule.check2()) {
-         CommandManager manager = ClientHolder.getPhobosClient().getCommandManager();
-         String suggestion = manager.getCommandCompletion().describe2();
-         if (suggestion != null) {
-            context.drawTextWithShadow(mc.textRenderer, suggestion, this.chatField.getX(), this.chatField.getY(), ChatModule.intValue);
-         }
-      }
-   }
+   
 
-   @Redirect(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/DrawContext;fill(IIIII)V"))
-   private void renderHook(DrawContext instance, int x1, int y1, int x2, int y2, int color) {
-      MenuNavigation uiManager = ClientHolder.getPhobosClient().getMenuNavigation();
-      uiManager.getFloatAnimator5().setFloatValue(ChatPrefix.getINSTANCE().testText(this.chatField.getText()) ? 1.0F : 0.0F);
-      if (!ChatModule.check2()) {
-         instance.fill(x1, y1, x2, y2, color);
-         this.renderOutline(uiManager, instance, x1, y1, x2, y2);
-      }
-   }
+   
 
    @Inject(method = "render", at = @At("TAIL"))
    private void renderHook1(DrawContext context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
-      Style style = this.getTextStyleAt(mouseX, mouseY);
+      DrawnTextConsumer.ClickHandler clickHandler = new DrawnTextConsumer.ClickHandler(mc.textRenderer, mouseX, mouseY)
+         .insert(mc.isShiftPressed());
+      mc.inGameHud.getChatHud().render(clickHandler, mc.getWindow().getScaledHeight(), mc.inGameHud.getTicks(), true);
+      Style style = clickHandler.getStyle();
       if (style == null) {
          CursorUtils.run2();
       } else {
@@ -110,8 +92,7 @@ public abstract class MixinChatScreen extends MixinScreen implements IChatScreen
          if (event == null) {
             CursorUtils.run2();
          } else {
-            IClickEvent clickEvent = IClickEvent.cast(event);
-            if (clickEvent.getCallbacks().isEmpty()) {
+            if (IClickEvent.getCallbacks(event).isEmpty()) {
                CursorUtils.run2();
             } else {
                CursorUtils.handleStyle(CursorUtils.Style.Link);

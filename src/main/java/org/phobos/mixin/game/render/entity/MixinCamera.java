@@ -4,7 +4,7 @@ import net.minecraft.client.render.Camera;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.hit.HitResult.Type;
-import net.minecraft.world.BlockView;
+import net.minecraft.world.World;
 import org.earthhack.mixin.EventSubscriber;
 import org.phobos.module.client.AntiCheatModule;
 import org.phobos.module.render.CameraModule;
@@ -59,7 +59,7 @@ public abstract class MixinCamera implements EventSubscriber {
    protected abstract void moveBy(float var1, float var2, float var3);
 
    @Inject(method = "update", at = @At("TAIL"))
-   private void updateHook1(BlockView area, Entity focusedEntity, boolean thirdPerson, boolean inverseView, float tickDelta, CallbackInfo ci) {
+   private void updateHook1(World area, Entity focusedEntity, boolean thirdPerson, boolean inverseView, float tickDelta, CallbackInfo ci) {
       if (FreecamModule.getFreecamModule().check7()) {
          this.thirdPerson = true;
       }

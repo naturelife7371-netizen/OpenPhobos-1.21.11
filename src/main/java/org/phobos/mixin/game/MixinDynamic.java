@@ -12,17 +12,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Dynamic.class)
 public abstract class MixinDynamic implements EventSubscriber {
    @Shadow
-   private float tickDelta;
+   private float tickProgress;
    @Shadow
-   private float lastFrameDuration;
+   private float dynamicDeltaTicks;
 
    @Inject(
       method = "beginRenderTick(J)I",
-      at = @At(value = "FIELD", target = "Lnet/minecraft/client/render/RenderTickCounter$Dynamic;prevTimeMillis:J", opcode = 181)
+      at = @At(value = "FIELD", target = "Lnet/minecraft/client/render/RenderTickCounter$Dynamic;lastTimeMillis:J", opcode = 181)
    )
    private void beginRenderTickHook(long millis, CallbackInfoReturnable<Integer> cir) {
-      BeginRenderTickEvent event = this.invoke(new BeginRenderTickEvent(this.lastFrameDuration, this.tickDelta));
-      this.lastFrameDuration = this.lastFrameDuration * event.getFloatValue();
-      this.tickDelta = event.getFloatValue2();
+      BeginRenderTickEvent event = this.invoke(new BeginRenderTickEvent(this.dynamicDeltaTicks, this.tickProgress));
+      this.dynamicDeltaTicks = this.dynamicDeltaTicks * event.getFloatValue();
+      this.tickProgress = event.getFloatValue2();
    }
 }

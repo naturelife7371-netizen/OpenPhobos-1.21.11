@@ -37,7 +37,7 @@ public abstract class MixinWorldChunk implements ChunkWorkerHolder, EventSubscri
    }
 
    @Inject(method = "setBlockState", at = @At("RETURN"))
-   private void setBlockStateHook(BlockPos pos, BlockState state, boolean moved, CallbackInfoReturnable<BlockState> cir) {
+   private void setBlockStateHook(BlockPos pos, BlockState state, int flags, CallbackInfoReturnable<BlockState> cir) {
       if (this.world.isClient()) {
          this.invoke(new SetBlockStateEvent(pos, state, WorldChunk.class.cast(this)));
       }

@@ -23,11 +23,5 @@ public abstract class MixinPostEffectProcessor implements IPostEffectProcessor {
       }
    }
 
-   @Redirect(
-      method = "parsePass",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Identifier;ofVanilla(Ljava/lang/String;)Lnet/minecraft/util/Identifier;")
-   )
-   private Identifier parsePassHook(String path) {
-      return path.endsWith("shader.png") ? Identifier.of("phobos", "textures/shader.png") : Identifier.ofVanilla(path);
-   }
+   
 }

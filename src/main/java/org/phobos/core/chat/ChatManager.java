@@ -66,12 +66,12 @@ public class ChatManager extends Feature {
                      .append(Text.literal(" (").formatted(Formatting.RESET).append(Text.literal(text2).styled(style -> {
                         Style style2 = Style.EMPTY.withFormatting(Formatting.GREEN);
                         ClickEvent clickEvent = new ClickEvent.OpenFile("yes");
-                        IClickEvent.cast(clickEvent).addCallback(runnable);
+                        IClickEvent.addCallback(clickEvent, runnable);
                         return style2.withClickEvent(clickEvent);
                      })).append(Text.literal("/")).append(Text.literal(text3).styled(style -> {
                         Style style2 = Style.EMPTY.withFormatting(Formatting.RED);
                         ClickEvent clickEvent = new ClickEvent.OpenFile("no");
-                        IClickEvent.cast(clickEvent).addCallback(runnable2);
+                        IClickEvent.addCallback(clickEvent, runnable2);
                         return style2.withClickEvent(clickEvent);
                      })).append(")"))
                )

@@ -1,5 +1,6 @@
 package org.phobos.mixin.net;
 
+import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelPipeline;
 import java.net.InetAddress;
@@ -8,7 +9,7 @@ import java.util.Iterator;
 import java.util.function.Function;
 import net.minecraft.network.ClientConnection;
 import net.minecraft.network.NetworkSide;
-import net.minecraft.network.PacketCallbacks;
+import net.minecraft.network.NetworkingBackend;
 import net.minecraft.network.handler.PacketSizeLogger;
 import net.minecraft.network.packet.BundlePacket;
 import net.minecraft.network.packet.Packet;
@@ -75,12 +76,12 @@ public abstract class MixinClientConnection implements EventSubscriber {
    }
 
    @Inject(method = "sendImmediately", at = @At("RETURN"))
-   private void sendImmediatelyHook2(Packet<?> packet, @Nullable PacketCallbacks callbacks, boolean flush, CallbackInfo ci) {
+   private void sendImmediatelyHook2(Packet<?> packet, @Nullable ChannelFutureListener listener, boolean flush, CallbackInfo ci) {
       this.invoke(this.getPostSend(packet), packet.getClass());
    }
 
    @Inject(method = "sendImmediately", at = @At("HEAD"), cancellable = true)
-   private void sendImmediatelyHook1(Packet<?> packet, @Nullable PacketCallbacks callbacks, boolean flush, CallbackInfo ci) {
+   private void sendImmediatelyHook1(Packet<?> packet, @Nullable ChannelFutureListener listener, boolean flush, CallbackInfo ci) {
       this.invoke(this.getSend(packet), packet.getClass(), ci);
    }
 
@@ -116,11 +117,11 @@ public abstract class MixinClientConnection implements EventSubscriber {
    }
 
    @Inject(
-      method = "connect(Ljava/net/InetSocketAddress;ZLnet/minecraft/util/profiler/MultiValueDebugSampleLogImpl;)Lnet/minecraft/network/ClientConnection;",
+      method = "connect(Ljava/net/InetSocketAddress;Lnet/minecraft/network/NetworkingBackend;Lnet/minecraft/util/profiler/MultiValueDebugSampleLogImpl;)Lnet/minecraft/network/ClientConnection;",
       at = @At("HEAD")
    )
    private static void connectHook(
-      InetSocketAddress address, boolean useEpoll, MultiValueDebugSampleLogImpl packetSizeLog, CallbackInfoReturnable<ClientConnection> cir
+      InetSocketAddress address, NetworkingBackend backend, MultiValueDebugSampleLogImpl packetSizeLog, CallbackInfoReturnable<ClientConnection> cir
    ) {
       new ConnectEvent().resolveObject(resolver -> resolver.resolveConnectEvent3(address.getHostString())).resolveObject(resolver -> {
          try {

@@ -22,12 +22,7 @@ public abstract class MixinAbstractBlockState {
       }
    }
 
-   @Inject(method = "isTransparent", at = @At("HEAD"), cancellable = true)
-   private void isTransparentHook(BlockView world, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
-      if (!XRayModule.testBlock(this.getBlock()) || NoRenderModule.testBlock(this.getBlock())) {
-         cir.setReturnValue(true);
-      }
-   }
+   
 
    @Inject(method = "getRenderType", at = @At("HEAD"), cancellable = true)
    private void getRenderTypeHook(CallbackInfoReturnable<BlockRenderType> cir) {

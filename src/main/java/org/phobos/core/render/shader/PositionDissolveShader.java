@@ -35,7 +35,7 @@ public class PositionDissolveShader implements MinecraftHolder {
    }
 
    public void run3() {
-      GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef());
+      if (shaderProgramHandle.getShaderProgram() != null) { GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef()); }
    }
 
    public void run() {

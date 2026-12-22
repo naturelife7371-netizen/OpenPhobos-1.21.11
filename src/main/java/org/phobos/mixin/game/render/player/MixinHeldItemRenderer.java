@@ -18,7 +18,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
 import org.earthhack.mixin.EventSubscriber;
-import org.joml.Quaternionf;
+import org.joml.Quaternionfc;
 import org.phobos.core.event.events.HeldItemRenderEvent;
 import org.phobos.module.player.LegacyModule;
 import org.phobos.event.ApplyEatOrDrinkTransformationEvent;
@@ -44,9 +44,9 @@ public abstract class MixinHeldItemRenderer implements EventSubscriber {
 
    @Redirect(
       method = "renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/util/math/MatrixStack;multiply(Lorg/joml/Quaternionf;)V")
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/client/util/math/MatrixStack;multiply(Lorg/joml/Quaternionfc;)V")
    )
-   private void renderItemHook(MatrixStack instance, Quaternionf quaternion) {
+   private void renderItemHook(MatrixStack instance, Quaternionfc quaternion) {
       if (!ViewModelModule.getViewModelModule().check7() || !ViewModelModule.getViewModelModule().noSway.getValue()) {
          instance.multiply(quaternion);
       }

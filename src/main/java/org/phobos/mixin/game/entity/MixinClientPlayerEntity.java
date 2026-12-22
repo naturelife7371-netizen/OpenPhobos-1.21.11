@@ -118,10 +118,7 @@ public abstract class MixinClientPlayerEntity
       }
    }
 
-   @ModifyExpressionValue(method = "tickMovement", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/option/KeyBinding;isPressed()Z"))
-   private boolean tickMovementHook(boolean original) {
-      return this.invoke(new TickMovementEvent(original)).isFlag();
-   }
+   
 
    @Inject(method = "addEnchantedHitParticles", at = @At("HEAD"), cancellable = true)
    private void addEnchantedHitParticlesHook(Entity target, CallbackInfo ci) {
@@ -134,7 +131,7 @@ public abstract class MixinClientPlayerEntity
       }
    }
 
-   @ModifyExpressionValue(method = "canStartSprinting", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/network/ClientPlayerEntity;isWalking()Z"))
+   @ModifyExpressionValue(method = "canStartSprinting", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/input/Input;hasForwardMovement()Z"))
    private boolean canStartSprintingHook(boolean original) {
       if (!SprintModule.check()) {
          return original;
@@ -189,10 +186,7 @@ public abstract class MixinClientPlayerEntity
       }
    }
 
-   @ModifyExpressionValue(method = "tickNausea", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/Screen;shouldPause()Z"))
-   private boolean tickNauseaHook(boolean original) {
-      return !PortalsModule.check() ? true : original;
-   }
+   
 
    @Inject(method = "canStartSprinting", at = @At("HEAD"), cancellable = true)
    private void canStartSprintingHook(CallbackInfoReturnable<Boolean> cir) {

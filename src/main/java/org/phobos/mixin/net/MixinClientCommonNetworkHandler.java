@@ -17,7 +17,7 @@ public abstract class MixinClientCommonNetworkHandler implements EventSubscriber
 
    @Inject(
       method = "onPacketException",
-      at = @At(value = "FIELD", target = "Lnet/minecraft/client/network/ClientCommonNetworkHandler;strictErrorHandling:Z"),
+      at = @At("HEAD"),
       cancellable = true
    )
    private void onPacketExceptionHook(Packet<?> packet, Exception exception, CallbackInfo ci) {

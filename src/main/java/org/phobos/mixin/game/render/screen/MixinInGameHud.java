@@ -149,7 +149,11 @@ public abstract class MixinInGameHud implements EventSubscriber {
       }
    }
 
-   @Inject(method = "renderScoreboardSidebar*", at = @At("HEAD"), cancellable = true)
+   @Inject(
+      method = "renderScoreboardSidebar(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/render/RenderTickCounter;)V",
+      at = @At("HEAD"),
+      cancellable = true
+   )
    private void renderScoreboardSidebarHook(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
       this.invoke(new NoRenderModule.Scoreboard(), ci);
    }

@@ -1,5 +1,11 @@
 package org.phobos.mixin.game.entity;
 
+import org.phobos.event.DropItemEvent;
+import org.phobos.event.JumpEvent3;
+import org.phobos.module.client.AntiCheatModule;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.EntityPose;
+import net.minecraft.entity.EntityDimensions;
 import java.util.Optional;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -252,18 +258,6 @@ public abstract class MixinLivingEntity
       return this.invoke(new JumpEvent(original)).getFloatValue();
    }
 
-   @Redirect(
-      method = "travel",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;hasStatusEffect(Lnet/minecraft/registry/entry/RegistryEntry;)Z")
-   )
-   private boolean travelHook1(LivingEntity instance, RegistryEntry<StatusEffect> effect) {
-      if (effect != null && (effect.equals(StatusEffects.LEVITATION) || effect.equals(StatusEffects.SLOW_FALLING)) && AntiLevitationModule.check()) {
-         instance.fallDistance = 0.0F;
-         return false;
-      } else {
-         return instance.hasStatusEffect(effect);
-      }
-   }
 
    @Inject(method = "getStepHeight", at = @At("RETURN"), cancellable = true)
    public void getStepHeightHook(CallbackInfoReturnable<Float> cir) {
@@ -281,7 +275,7 @@ public abstract class MixinLivingEntity
 
    @Inject(
       method = "travel",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getVelocityAffectingPos()Lnet/minecraft/util/math/BlockPos;"),
+      at = @At("HEAD"),
       cancellable = true
    )
    private void travelHook4(Vec3d movementInput, CallbackInfo ci) {
@@ -294,7 +288,7 @@ public abstract class MixinLivingEntity
          }
 
          BlockPos blockPos = this.getVelocityAffectingPos();
-         float p = this.getWorld().getBlockState(blockPos).getBlock().getSlipperiness();
+         float p = this.getEntityWorld().getBlockState(blockPos).getBlock().getSlipperiness();
          float f = this.isOnGround() ? p * 0.91F : 0.91F;
          Vec3d vec3d6 = this.applyMovementInput(movementInput, p);
          double q = vec3d6.y;
@@ -310,9 +304,9 @@ public abstract class MixinLivingEntity
                case 1:
                   q = (0.3 * (this.getStatusEffect(StatusEffects.LEVITATION).getAmplifier() + 1) - vec3d6.y) * 0.2;
             }
-         } else if (!this.getWorld().isClient() || this.getWorld().isChunkLoaded(blockPos)) {
+         } else if (!this.getEntityWorld().isClient() || this.getEntityWorld().isChunkLoaded(blockPos)) {
             q -= d;
-         } else if (this.getY() > this.getWorld().getBottomY()) {
+         } else if (this.getY() > this.getEntityWorld().getBottomY()) {
             q = -0.1;
          } else {
             q = 0.0;
@@ -343,30 +337,9 @@ public abstract class MixinLivingEntity
       this.lastOffhandCount = count;
    }
 
-   @Inject(
-      method = "updateTrackedPositionAndAngles(Ljava/util/Optional;Ljava/util/Optional;Ljava/util/Optional;)V",
-      at = @At("HEAD")
-   )
-   private void trackedPositionUpdateHook(
-      Optional<Vec3d> pos, Optional<Float> yaw, Optional<Float> pitch, CallbackInfo ci
-   ) {
-      PositionInterpolator interpolator = ((LivingEntity)(Object)this).getInterpolator();
-      Vec3d trackedPos = pos.orElse(interpolator.getLerpedPos());
-      float trackedYaw = yaw.orElse(interpolator.getLerpedYaw());
-      float trackedPitch = pitch.orElse(interpolator.getLerpedPitch());
-      this.invoke(
-         new TrackedPositionUpdateEvent(
-            LivingEntity.class.cast(this), trackedPos.x, trackedPos.y, trackedPos.z, trackedYaw, trackedPitch, this.lastLerp
-         )
-      );
-      this.lastLerp = TimeUtils.value();
-   }
+   
 
-   @Redirect(method = "travel", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getPitch()F"))
-   private float travelHook2(LivingEntity instance) {
-      RotationManager.Rotation rotation = RotationManager.getRotation();
-      return !rotation.check() && RotationsModule.check2() ? rotation.getFloatValue() : instance.getPitch();
-   }
+   
 
    @Override
    public PlayerRenderState getGhostModel() {
@@ -415,11 +388,7 @@ public abstract class MixinLivingEntity
       }
    }
 
-   @Redirect(method = "travel", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;getRotationVector()Lnet/minecraft/util/math/Vec3d;"))
-   private Vec3d travelHook3(LivingEntity instance) {
-      RotationManager.Rotation rotation = RotationManager.getRotation();
-      return !rotation.check() && RotationsModule.check2() ? rotation.getVec3d() : instance.getRotationVector();
-   }
+   
 
    @Override
    public void setPrevBodyPivotY(float prevBodyPivotY) {
@@ -606,5 +575,30 @@ public abstract class MixinLivingEntity
    @Override
    public FloatAnimator getFloatAnimator() {
       return this.floatAnimator;
+   }
+
+   @Inject(method = "getBaseDimensions(Lnet/minecraft/entity/EntityPose;)Lnet/minecraft/entity/EntityDimensions;", at = @At("HEAD"), cancellable = true)
+   private void getBaseDimensionsHook(EntityPose pose, CallbackInfoReturnable<EntityDimensions> cir) {
+      if ((Object)this instanceof PlayerEntity && EntityPose.CROUCHING.equals(pose)) {
+         AntiCheatModule.Client.handleConsumer(cir::setReturnValue);
+      }
+   }
+
+   @Inject(method = "jump()V", at = @At("HEAD"), cancellable = true)
+   private void jumpHook(CallbackInfo ci) {
+      if (mc.player != null && (Object)this == mc.player) {
+         this.invoke(new JumpEvent3(), ci);
+      }
+   }
+
+   @Redirect(
+      method = "dropItem(Lnet/minecraft/item/ItemStack;ZZ)Lnet/minecraft/entity/ItemEntity;",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/LivingEntity;swingHand(Lnet/minecraft/util/Hand;)V")
+   )
+   private void dropItemHook(LivingEntity entity, Hand hand) {
+      DropItemEvent event = this.invoke(new DropItemEvent());
+      if (!event.isCancelled()) {
+         entity.swingHand(hand);
+      }
    }
 }

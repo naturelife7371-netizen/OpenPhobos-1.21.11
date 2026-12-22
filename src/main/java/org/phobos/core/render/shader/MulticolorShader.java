@@ -39,7 +39,7 @@ public class MulticolorShader implements ColoredUniformOwner, MinecraftHolder {
 
    @Override
    public void run3() {
-      GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef());
+      if (shaderProgramHandle.getShaderProgram() != null) { GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef()); }
    }
 
    public MulticolorShader() {

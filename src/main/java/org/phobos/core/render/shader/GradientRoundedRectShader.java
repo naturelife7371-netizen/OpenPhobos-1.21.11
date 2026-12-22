@@ -30,7 +30,7 @@ public class GradientRoundedRectShader implements MinecraftHolder {
    }
 
    public void run3() {
-      GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef());
+      if (shaderProgramHandle.getShaderProgram() != null) { GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef()); }
    }
 
    public void handleFloat(float f, float f2, float f3, float f4, float f5, float f6, float f7, float f8, Color color, Color color2, Color color3, Color color4) {

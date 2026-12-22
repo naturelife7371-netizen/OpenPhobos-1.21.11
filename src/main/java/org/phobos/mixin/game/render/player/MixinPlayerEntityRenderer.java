@@ -40,62 +40,6 @@ public abstract class MixinPlayerEntityRenderer
    extends LivingEntityRenderer<AbstractClientPlayerEntity, PlayerEntityRenderState, PlayerEntityModel>
    implements EventSubscriber,
    MinecraftHolder {
-   @Overwrite
-   @SuppressWarnings("overwrite")
-   public void render(
-      PlayerEntityRenderState playerEntityRenderState,
-      MatrixStack matrixStack,
-      OrderedRenderCommandQueue orderedRenderCommandQueue,
-      CameraRenderState cameraRenderState
-   ) {
-      AbstractClientPlayerEntity abstractClientPlayerEntity = null;
-      if (playerEntityRenderState.id != 0
-         && MinecraftClient.getInstance().world != null
-         && MinecraftClient.getInstance().world.getEntityById(playerEntityRenderState.id) instanceof AbstractClientPlayerEntity abstractClientPlayerEntity2) {
-         abstractClientPlayerEntity = abstractClientPlayerEntity2;
-      }
-
-      if (abstractClientPlayerEntity != null) {
-         if (AnimationsModule.check2()) {
-            abstractClientPlayerEntity.limbAnimator.setSpeed(0.0F);
-            ((ILimbAnimator)(Object)abstractClientPlayerEntity.limbAnimator).setPos(0.0F);
-         }
-
-         if (abstractClientPlayerEntity.isMainPlayer() && !ChamsModule.flag) {
-            PlayerAnimationEvent event = this.invoke(new PlayerAnimationEvent(abstractClientPlayerEntity));
-            if (event.isCancelled()) {
-               float yaw = abstractClientPlayerEntity.getYaw();
-               float lastYaw = abstractClientPlayerEntity.lastYaw;
-               float bodyYaw = abstractClientPlayerEntity.bodyYaw;
-               float prevBodyYaw = abstractClientPlayerEntity.lastBodyYaw;
-               float headYaw = abstractClientPlayerEntity.headYaw;
-               float prevHeadYaw = abstractClientPlayerEntity.lastHeadYaw;
-               float pitch = abstractClientPlayerEntity.getPitch();
-               float lastPitch = abstractClientPlayerEntity.lastPitch;
-               abstractClientPlayerEntity.setYaw(event.getFloatValue());
-               abstractClientPlayerEntity.lastYaw = event.getFloatValue32();
-               abstractClientPlayerEntity.setBodyYaw(event.getFloatValue3());
-               abstractClientPlayerEntity.lastBodyYaw = event.getFloatValue4();
-               abstractClientPlayerEntity.setHeadYaw(event.getFloatValue());
-               abstractClientPlayerEntity.lastHeadYaw = event.getFloatValue32();
-               abstractClientPlayerEntity.setPitch(event.getFloatValue2());
-               abstractClientPlayerEntity.lastPitch = event.getFloatValue6();
-               super.render(playerEntityRenderState, matrixStack, orderedRenderCommandQueue, cameraRenderState);
-               abstractClientPlayerEntity.setYaw(yaw);
-               abstractClientPlayerEntity.lastYaw = lastYaw;
-               abstractClientPlayerEntity.setBodyYaw(bodyYaw);
-               abstractClientPlayerEntity.lastBodyYaw = prevBodyYaw;
-               abstractClientPlayerEntity.setHeadYaw(headYaw);
-               abstractClientPlayerEntity.lastHeadYaw = prevHeadYaw;
-               abstractClientPlayerEntity.setPitch(pitch);
-               abstractClientPlayerEntity.lastPitch = lastPitch;
-               return;
-            }
-         }
-      }
-
-      super.render(playerEntityRenderState, matrixStack, orderedRenderCommandQueue, cameraRenderState);
-   }
 
    public MixinPlayerEntityRenderer(Context ctx, PlayerEntityModel model, float shadowRadius) {
       super(ctx, model, shadowRadius);

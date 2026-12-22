@@ -37,8 +37,7 @@ public abstract class MixinScreen {
       cancellable = true
    )
    private static void handleClickEventHook(ClickEvent event, MinecraftClient client, Screen screenAfterRun, CallbackInfo ci) {
-      IClickEvent clickEvent = IClickEvent.cast(event);
-      List<Runnable> callbacks = clickEvent.getCallbacks();
+      List<Runnable> callbacks = IClickEvent.getCallbacks(event);
       if (!callbacks.isEmpty()) {
          for (Runnable callback : callbacks) {
             callback.run();

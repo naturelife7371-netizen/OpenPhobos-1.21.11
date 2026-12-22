@@ -1,16 +1,24 @@
 package org.earthhack.ducks;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.text.ClickEvent;
 
-public interface IClickEvent {
-   default void addCallback(Runnable runnable) {
-      this.getCallbacks().add(runnable);
+public final class IClickEvent {
+   private static final Map<ClickEvent, List<Runnable>> CALLBACKS = Collections.synchronizedMap(new IdentityHashMap<>());
+
+   public static void addCallback(ClickEvent event, Runnable runnable) {
+      CALLBACKS.computeIfAbsent(event, key -> new ArrayList<>()).add(runnable);
    }
 
-   List<Runnable> getCallbacks();
+   public static List<Runnable> getCallbacks(ClickEvent event) {
+      List<Runnable> list = CALLBACKS.get(event);
+      return list == null ? Collections.emptyList() : list;
+   }
 
-   static IClickEvent cast(ClickEvent event) {
-      return (IClickEvent)(Object)event;
+   private IClickEvent() {
    }
 }

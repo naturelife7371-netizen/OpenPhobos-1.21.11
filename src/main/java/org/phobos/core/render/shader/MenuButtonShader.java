@@ -49,7 +49,7 @@ public class MenuButtonShader implements MinecraftHolder {
       }
 
       this.floatUniform2.handleFloat(framebuffer.textureWidth, framebuffer.textureHeight);
-      GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef());
+      if (shaderProgramHandle.getShaderProgram() != null) { GlStateManager._glUseProgram(shaderProgramHandle.getShaderProgram().getGlRef()); }
    }
 
    public void run() {

@@ -2,6 +2,7 @@ package org.phobos.mixin.game.input;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.Mouse;
+import net.minecraft.client.input.MouseInput;
 import org.earthhack.mixin.EventSubscriber;
 import org.phobos.core.ClientHolder;
 import org.phobos.event.OnMouseButtonEvent;
@@ -23,7 +24,7 @@ public abstract class MixinMouse implements EventSubscriber {
    }
 
    @Inject(method = "onMouseButton", at = @At("HEAD"))
-   private void onMouseButtonHook(long window, int button, int action, int mod, CallbackInfo ci) {
-      this.invoke(new OnMouseButtonEvent(button, action, KeyboardMouseEnum.Mouse));
+   private void onMouseButtonHook(long window, MouseInput input, int action, CallbackInfo ci) {
+      this.invoke(new OnMouseButtonEvent(input.button(), action, KeyboardMouseEnum.Mouse));
    }
 }

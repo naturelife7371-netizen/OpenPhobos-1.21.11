@@ -71,16 +71,7 @@ public abstract class MixinPlayerEntity extends MixinLivingEntity implements Min
       }
    }
 
-   @Inject(
-      method = "getBaseDimensions(Lnet/minecraft/entity/EntityPose;)Lnet/minecraft/entity/EntityDimensions;",
-      at = @At("HEAD"),
-      cancellable = true
-   )
-   private void getBaseDimensionsHook(EntityPose pose, CallbackInfoReturnable<EntityDimensions> cir) {
-      if (EntityPose.CROUCHING.equals(pose)) {
-         AntiCheatModule.Client.handleConsumer(cir::setReturnValue);
-      }
-   }
+   
 
    @Inject(method = "travel", at = @At("HEAD"), cancellable = true)
    private void travelHook1(Vec3d vec3d, CallbackInfo ci) {
@@ -89,12 +80,7 @@ public abstract class MixinPlayerEntity extends MixinLivingEntity implements Min
       }
    }
 
-   @Inject(method = "jump()V", at = @At("HEAD"), cancellable = true)
-   private void jumpHook(CallbackInfo ci) {
-      if (this.isMainPlayer()) {
-         this.invoke(new JumpEvent3(), ci);
-      }
-   }
+   
 
    @Inject(method = "getBlockInteractionRange", at = @At("RETURN"), cancellable = true)
    public void interactionRangeHook(CallbackInfoReturnable<Double> cir) {
@@ -124,22 +110,9 @@ public abstract class MixinPlayerEntity extends MixinLivingEntity implements Min
       }
    }
 
-   @ModifyExpressionValue(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;getYaw()F"))
-   private float attackHook(float original) {
-      AttackEvent event = this.invoke(new AttackEvent(original));
-      return event.getFloatValue();
-   }
+   
 
-   @Redirect(
-      method = "dropItem(Lnet/minecraft/item/ItemStack;ZZ)Lnet/minecraft/entity/ItemEntity;",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;swingHand(Lnet/minecraft/util/Hand;)V")
-   )
-   private void dropItemHook(PlayerEntity player, Hand hand) {
-      DropItemEvent event = this.invoke(new DropItemEvent());
-      if (!event.isCancelled()) {
-         player.swingHand(hand);
-      }
-   }
+   
 
    @Override
    public void setSimulation(Animatable simulation) {
@@ -186,33 +159,10 @@ public abstract class MixinPlayerEntity extends MixinLivingEntity implements Min
       this.dirty = true;
    }
 
-   @Redirect(
-      method = "attack",
-      at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;setVelocity(Lnet/minecraft/util/math/Vec3d;)V", ordinal = 0)
-   )
-   private void attackHook1(PlayerEntity player, Vec3d velocity) {
-      if (player.isMainPlayer()) {
-         KeepSprintModule.SprintResetEvent event = this.invoke(new KeepSprintModule.SprintResetEvent());
-         if (event.isCancelled()) {
-            return;
-         }
-      }
-
-      player.setVelocity(velocity);
-   }
+   
 
    @Shadow
    public abstract boolean isMainPlayer();
 
-   @Redirect(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;setSprinting(Z)V", ordinal = 0))
-   private void attackHook2(PlayerEntity player, boolean sprint) {
-      if (player.isMainPlayer()) {
-         KeepSprintModule.SprintResetEvent event = this.invoke(new KeepSprintModule.SprintResetEvent());
-         if (event.isCancelled()) {
-            return;
-         }
-      }
-
-      player.setSprinting(sprint);
-   }
+   
 }

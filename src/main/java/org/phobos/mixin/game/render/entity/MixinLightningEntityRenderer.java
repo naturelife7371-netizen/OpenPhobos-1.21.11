@@ -7,6 +7,9 @@ import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.VertexFormats;
 import com.mojang.blaze3d.vertex.VertexFormat.DrawMode;
 import net.minecraft.client.render.entity.LightningEntityRenderer;
+import net.minecraft.client.render.entity.state.LightningEntityRenderState;
+import net.minecraft.client.render.command.OrderedRenderCommandQueue;
+import net.minecraft.client.render.state.CameraRenderState;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LightningEntity;
 import net.minecraft.util.math.random.Random;
@@ -26,19 +29,23 @@ import com.mojang.blaze3d.opengl.GlStateManager;
 @Mixin(LightningEntityRenderer.class)
 public abstract class MixinLightningEntityRenderer {
    @Inject(
-      method = "render(Lnet/minecraft/entity/LightningEntity;FFLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumerProvider;I)V",
+      method = "render(Lnet/minecraft/client/render/entity/state/LightningEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V",
       at = @At("HEAD"),
       cancellable = true
    )
    private void renderHook(
-      LightningEntity lightningEntity, float f, float g, MatrixStack matrixStack, VertexConsumerProvider vertexConsumerProvider, int i, CallbackInfo ci
+      LightningEntityRenderState lightningEntityRenderState,
+      MatrixStack matrixStack,
+      OrderedRenderCommandQueue orderedRenderCommandQueue,
+      CameraRenderState cameraRenderState,
+      CallbackInfo ci
    ) {
       if (AmbienceModule.getAmbienceModule().check7() && AmbienceModule.getAmbienceModule().getLightning().getValue()) {
          float[] fs = new float[8];
          float[] gs = new float[8];
          float h = 0.0F;
          float j = 0.0F;
-         Random random = Random.create(lightningEntity.seed);
+         Random random = Random.create(lightningEntityRenderState.seed);
 
          for (int k = 7; k >= 0; k--) {
             fs[k] = h;
@@ -53,7 +60,7 @@ public abstract class MixinLightningEntityRenderer {
          float[] array = ColorUtils.values4(color);
 
          for (int l = 0; l < 4; l++) {
-            Random random2 = Random.create(lightningEntity.seed);
+            Random random2 = Random.create(lightningEntityRenderState.seed);
 
             for (int m = 0; m < 3; m++) {
                int n = 7;
