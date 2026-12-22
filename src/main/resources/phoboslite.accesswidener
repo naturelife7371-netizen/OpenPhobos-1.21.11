@@ -1,0 +1,12 @@
+accessWidener	v1	named
+accessible	class	net/minecraft/client/render/model/json/GeneratedItemModel$Side
+accessible	method	net/minecraft/client/render/model/json/GeneratedItemModel$Side	isVertical	()Z
+accessible	field	net/minecraft/client/network/ClientPlayerEntity	lastXClient	D
+accessible	field	net/minecraft/client/network/ClientPlayerEntity	lastYClient	D
+accessible	field	net/minecraft/client/network/ClientPlayerEntity	lastZClient	D
+accessible	field	net/minecraft/client/network/ClientPlayerEntity	lastYawClient	F
+accessible	field	net/minecraft/client/network/ClientPlayerEntity	lastPitchClient	F
+accessible	field	net/minecraft/entity/LimbAnimator	lastSpeed	F
+accessible	field	net/minecraft/entity/LimbAnimator	animationProgress	F
+accessible	field	net/minecraft/entity/LivingEntity	glidingTicks	I
+accessible	field	net/minecraft/entity/LivingEntity	ticksSinceLastAttack	I
