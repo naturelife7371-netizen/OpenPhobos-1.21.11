@@ -281,6 +281,15 @@ public final class ManagedShaderProgram extends ManagedShader<ShaderProgram> imp
    }
 
    public GpuBufferSlice writeUniforms(boolean gui) {
+      return this.uploadUniforms(this.captureUniforms(gui));
+   }
+
+   public int getAlignedBlockSize() {
+      this.ensureRingBuffer();
+      return this.alignedBlockSize;
+   }
+
+   private void ensureRingBuffer() {
       if (this.ringBuffer == null) {
          int i = RenderSystem.getDevice().getUniformOffsetAlignment();
          this.alignedBlockSize = (this.blockSize + i - 1) / i * i;
@@ -288,7 +297,18 @@ public final class ManagedShaderProgram extends ManagedShader<ShaderProgram> imp
             () -> "Phobos uniform buffer " + this.identifier, GpuBuffer.USAGE_MAP_WRITE | GpuBuffer.USAGE_UNIFORM, this.alignedBlockSize * RING_CAPACITY
          );
       }
+   }
 
+   public java.nio.ByteBuffer captureUniforms(boolean gui) {
+      java.nio.ByteBuffer byteBuffer = java.nio.ByteBuffer.allocateDirect(this.getAlignedBlockSize()).order(java.nio.ByteOrder.nativeOrder());
+      Std140Builder std140Builder = Std140Builder.intoBuffer(byteBuffer);
+      this.writeValues(std140Builder, gui);
+      byteBuffer.position(0);
+      return byteBuffer;
+   }
+
+   public GpuBufferSlice uploadUniforms(java.nio.ByteBuffer data) {
+      this.ensureRingBuffer();
       if (this.ringUsed >= RING_CAPACITY) {
          this.ringBuffer.rotate();
          this.ringUsed = 0;
@@ -300,8 +320,7 @@ public final class ManagedShaderProgram extends ManagedShader<ShaderProgram> imp
       try (GpuBuffer.MappedView mappedView = RenderSystem.getDevice()
             .createCommandEncoder()
             .mapBuffer(gpuBuffer.slice(i, this.alignedBlockSize), false, true)) {
-         Std140Builder std140Builder = Std140Builder.intoBuffer(mappedView.data());
-         this.writeValues(std140Builder, gui);
+         mappedView.data().put(data.duplicate());
       }
 
       this.ringUsed++;

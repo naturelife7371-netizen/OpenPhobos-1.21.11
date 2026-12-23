@@ -105,7 +105,9 @@ public abstract class ManagedShader<S extends AutoCloseable> implements UniformL
       this.run();
       MinecraftClient minecraftClient = MinecraftClient.getInstance();
       this.autoCloseable = this.createFabricShaderProgram(resourceFactory, minecraftClient, this.identifier);
-      this.handleInt(minecraftClient.getWindow().getFramebufferWidth(), minecraftClient.getWindow().getFramebufferHeight());
+      if (this.autoCloseable != null) {
+         this.handleInt(minecraftClient.getWindow().getFramebufferWidth(), minecraftClient.getWindow().getFramebufferHeight());
+      }
    }
 
    @Override

@@ -22,7 +22,6 @@ import net.minecraft.client.render.BuiltBuffer;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.RenderSetup;
 import net.minecraft.client.texture.AbstractTexture;
-import net.minecraft.util.Identifier;
 import org.phobos.api.ShaderProgramHandle;
 import org.phobos.core.render.shader.ManagedShaderProgram;
 import org.phobos.core.render.shader.ProgramSamplerVariable;
@@ -100,15 +99,11 @@ public final class BufferUtils {
             renderPass.drawIndexed(0, 0, drawParameters.indexCount(), 1);
          }
       } catch (IllegalStateException illegalStateException) {
-         if (loggedSkips.add(managedShaderProgram.getIdentifier())) {
-            LogUtils.getLogger().warn("Skipped Phobos draw for {}: {}", managedShaderProgram.getIdentifier(), illegalStateException.getMessage());
-         }
+         LogUtils.getLogger().debug("Skipped Phobos draw for {}: {}", managedShaderProgram.getIdentifier(), illegalStateException.getMessage());
       } finally {
          builtBuffer.close();
       }
    }
-
-   private static final java.util.Set<Identifier> loggedSkips = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
    private static void bindSamplers(ManagedShaderProgram managedShaderProgram, RenderPass renderPass) {
       for (String string : managedShaderProgram.getSamplerNames()) {

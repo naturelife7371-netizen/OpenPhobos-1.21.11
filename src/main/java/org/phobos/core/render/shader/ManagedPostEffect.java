@@ -63,7 +63,9 @@ public final class ManagedPostEffect extends ManagedShader<PostEffectProcessor> 
 
    @Override
    public void handleInt(int i, int i2) {
-      Preconditions.checkNotNull(this.autoCloseable);
+      if (this.autoCloseable == null) {
+         return;
+      }
 
       for (ShaderVariable shaderVariable : this.getShaderVariableList()) {
          this.testShaderVariable(shaderVariable, this.autoCloseable);
@@ -125,6 +127,9 @@ public final class ManagedPostEffect extends ManagedShader<PostEffectProcessor> 
    public PostEffectProcessor getPostEffectProcessor2() {
       if (!this.check() && !this.isFlag()) {
          this.handleResourceFactory2(MinecraftClient.getInstance().getResourceManager());
+         if (!this.check()) {
+            this.flag = true;
+         }
       }
 
       return this.autoCloseable;
